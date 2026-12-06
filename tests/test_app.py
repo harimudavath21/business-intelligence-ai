@@ -10,3 +10,4 @@ def test_logged_out_app_shows_authentication_tabs_without_errors():
     assert not app.exception
     assert [title.value for title in app.title] == ["Business Intelligence AI"]
     assert [tab.label for tab in app.tabs] == ["Login", "Create Account"]
+    assert [expander.label for expander in app.expander] == ["Forgot password?"]

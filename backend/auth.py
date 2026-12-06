@@ -3,6 +3,7 @@ import os
 import base64
 import hashlib
 import hmac
+import secrets
 from datetime import datetime, timedelta, timezone
 
 import jwt
@@ -21,6 +22,22 @@ if not JWT_SECRET_KEY:
 
 JWT_ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60
+PASSWORD_RESET_OTP_LENGTH = 6
+
+
+def generate_password_reset_otp() -> str:
+    """Generate a zero-padded, cryptographically secure one-time code."""
+    return f"{secrets.randbelow(10 ** PASSWORD_RESET_OTP_LENGTH):0{PASSWORD_RESET_OTP_LENGTH}d}"
+
+
+def hash_password_reset_otp(user_id: int, otp: str) -> str:
+    """Key the stored OTP digest so a database leak cannot reveal active codes."""
+    message = f"password-reset:{user_id}:{otp}".encode("utf-8")
+    return hmac.new(
+        JWT_SECRET_KEY.encode("utf-8"),
+        message,
+        hashlib.sha256,
+    ).hexdigest()
 
 
 def hash_password(password: str) -> str:

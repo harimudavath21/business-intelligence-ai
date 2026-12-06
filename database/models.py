@@ -57,6 +57,37 @@ class User(Base):
         back_populates="owner",
         cascade="all, delete-orphan",
     )
+    password_reset_otp = relationship(
+        "PasswordResetOTP",
+        back_populates="user",
+        cascade="all, delete-orphan",
+        uselist=False,
+    )
+
+
+class PasswordResetOTP(Base):
+    __tablename__ = "password_reset_otps"
+
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    code_hash = Column(String(64), nullable=False)
+    created_at = Column(
+        DateTime(timezone=True),
+        nullable=False,
+    )
+    expires_at = Column(
+        DateTime(timezone=True),
+        nullable=False,
+    )
+    failed_attempts = Column(Integer, nullable=False, default=0)
+
+    user = relationship(
+        "User",
+        back_populates="password_reset_otp",
+    )
 
 
 class Business(Base):

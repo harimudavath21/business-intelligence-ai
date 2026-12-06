@@ -3,8 +3,12 @@ import os
 import re
 import time
 import json
+import logging
+import smtplib
+import hmac
 
 from contextlib import asynccontextmanager
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -24,6 +28,8 @@ from sqlalchemy import text
 
 from backend.auth import (
     create_access_token,
+    generate_password_reset_otp,
+    hash_password_reset_otp,
     hash_password,
     verify_password,
 )
@@ -37,8 +43,10 @@ from backend.dependencies import (
 
 from backend.schemas import (
     AdminCreateUserRequest,
+    ForgotPasswordRequest,
     LoginRequest,
     RegisterRequest,
+    ResetPasswordRequest,
     TokenResponse,
     UserResponse,
 )
@@ -53,7 +61,10 @@ from database.models import (
     BusinessEvent,
     SupplierOrder,
     NotificationSettings,
+    PasswordResetOTP,
 )
+
+from ml.notification_channels import send_email
 
 # Import Business Management router.
 from backend.routes.business import router as business_router
@@ -69,6 +80,17 @@ from backend.routes.events import router as events_router
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT_DIR / ".env")
+logger = logging.getLogger(__name__)
+PASSWORD_RESET_OTP_TTL = timedelta(minutes=5)
+PASSWORD_RESET_RESEND_DELAY = timedelta(minutes=1)
+PASSWORD_RESET_MAX_ATTEMPTS = 5
+
+
+def as_utc(value: datetime) -> datetime:
+    """Normalize SQLite's naive UTC datetimes and timezone-aware values."""
+    if value.tzinfo is None:
+        return value.replace(tzinfo=timezone.utc)
+    return value.astimezone(timezone.utc)
 
 
 # ==========================================
@@ -400,6 +422,155 @@ def login(
         access_token=token,
         user=user_response(user),
     )
+
+
+# ==========================================
+# PASSWORD RECOVERY
+# ==========================================
+
+@app.post(
+    "/auth/forgot-password",
+    status_code=status.HTTP_202_ACCEPTED,
+)
+def forgot_password(
+    request: ForgotPasswordRequest,
+    db: Session = Depends(get_db),
+):
+    """Email a short-lived reset code without disclosing account existence."""
+    email = request.email.strip().lower()
+
+    if not valid_email(email):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Please enter a valid email address.",
+        )
+
+    response = {
+        "message": (
+            "If an account exists for this email, "
+            "a verification code has been sent."
+        )
+    }
+
+    user = db.query(User).filter(User.email == email).first()
+    if not user or not user.is_active:
+        return response
+
+    now = datetime.now(timezone.utc)
+    existing_otp = db.query(PasswordResetOTP).filter(
+        PasswordResetOTP.user_id == user.id
+    ).first()
+
+    if (
+        existing_otp
+        and now - as_utc(existing_otp.created_at)
+        < PASSWORD_RESET_RESEND_DELAY
+    ):
+        return response
+
+    otp = generate_password_reset_otp()
+    try:
+        sent, delivery_message = send_email(
+            user.email,
+            "Password reset verification code",
+            (
+                f"Your password reset code is {otp}.\n\n"
+                "This code expires in 5 minutes and can only be used once. "
+                "If you did not request a password reset, you can ignore "
+                "this email."
+            ),
+        )
+    except (OSError, smtplib.SMTPException, ValueError) as exc:
+        logger.exception("Password reset email delivery failed.")
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Password recovery email is temporarily unavailable.",
+        ) from exc
+
+    if not sent:
+        logger.error(
+            "Password reset email could not be sent: %s",
+            delivery_message,
+        )
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Password recovery email is temporarily unavailable.",
+        )
+
+    if existing_otp:
+        existing_otp.code_hash = hash_password_reset_otp(user.id, otp)
+        existing_otp.created_at = now
+        existing_otp.expires_at = now + PASSWORD_RESET_OTP_TTL
+        existing_otp.failed_attempts = 0
+    else:
+        db.add(
+            PasswordResetOTP(
+                user_id=user.id,
+                code_hash=hash_password_reset_otp(user.id, otp),
+                created_at=now,
+                expires_at=now + PASSWORD_RESET_OTP_TTL,
+                failed_attempts=0,
+            )
+        )
+
+    db.commit()
+    return response
+
+
+@app.post("/auth/reset-password")
+def reset_password(
+    request: ResetPasswordRequest,
+    db: Session = Depends(get_db),
+):
+    """Verify a one-time reset code and replace the account password."""
+    email = request.email.strip().lower()
+    if not valid_email(email):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="The verification code is invalid or expired.",
+        )
+
+    reset_record = (
+        db.query(PasswordResetOTP)
+        .join(User)
+        .filter(User.email == email)
+        .first()
+    )
+    now = datetime.now(timezone.utc)
+
+    if (
+        not reset_record
+        or reset_record.failed_attempts >= PASSWORD_RESET_MAX_ATTEMPTS
+        or now >= as_utc(reset_record.expires_at)
+    ):
+        if reset_record:
+            db.delete(reset_record)
+            db.commit()
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="The verification code is invalid or expired.",
+        )
+
+    expected_hash = hash_password_reset_otp(
+        reset_record.user_id,
+        request.otp,
+    )
+    if not hmac.compare_digest(reset_record.code_hash, expected_hash):
+        reset_record.failed_attempts += 1
+        if reset_record.failed_attempts >= PASSWORD_RESET_MAX_ATTEMPTS:
+            db.delete(reset_record)
+        db.commit()
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="The verification code is invalid or expired.",
+        )
+
+    user = reset_record.user
+    user.password_hash = hash_password(request.new_password)
+    db.delete(reset_record)
+    db.commit()
+
+    return {"message": "Your password has been reset. You can now log in."}
 
 
 # ==========================================

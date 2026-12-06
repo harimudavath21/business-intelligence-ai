@@ -7,6 +7,10 @@ from urllib.request import Request, urlopen
 
 import streamlit as st
 from dotenv import load_dotenv
+
+if not hasattr(st, "cache"):
+    st.cache = st.cache_data
+
 from streamlit_cookies_manager import EncryptedCookieManager
 
 
@@ -261,6 +265,88 @@ def render_auth_page():
 
                 except (ValueError, ConnectionError) as exc:
                     st.error(str(exc))
+
+        with st.expander("Forgot password?"):
+
+            st.caption(
+                "Request a six-digit verification code by email. "
+                "The code expires after 5 minutes."
+            )
+
+            with st.form("forgot_password_form"):
+                recovery_email = st.text_input(
+                    "Email address",
+                    key="recovery_email",
+                )
+                request_otp = st.form_submit_button(
+                    "Send verification code",
+                    type="primary",
+                    width="stretch",
+                )
+
+            if request_otp:
+                if not recovery_email.strip():
+                    st.error("Enter your email address.")
+                else:
+                    try:
+                        result = api_request(
+                            "/auth/forgot-password",
+                            method="POST",
+                            data={"email": recovery_email.strip()},
+                        )
+                        st.success(result["message"])
+                    except (ValueError, ConnectionError) as exc:
+                        st.error(str(exc))
+
+            with st.form("reset_password_form"):
+                reset_email = st.text_input(
+                    "Email address",
+                    key="reset_email",
+                )
+                reset_otp = st.text_input(
+                    "Six-digit verification code",
+                    max_chars=6,
+                    key="reset_otp",
+                )
+                new_password = st.text_input(
+                    "New password",
+                    type="password",
+                    key="new_password",
+                )
+                confirm_new_password = st.text_input(
+                    "Confirm new password",
+                    type="password",
+                    key="confirm_new_password",
+                )
+                reset_submitted = st.form_submit_button(
+                    "Reset password",
+                    type="primary",
+                    width="stretch",
+                )
+
+            if reset_submitted:
+                if not reset_email.strip():
+                    st.error("Enter your email address.")
+                elif len(reset_otp) != 6 or not reset_otp.isdigit():
+                    st.error("Enter the six-digit verification code.")
+                elif len(new_password) < 8:
+                    st.error("Password must contain at least 8 characters.")
+                elif new_password != confirm_new_password:
+                    st.error("The passwords do not match.")
+                else:
+                    try:
+                        result = api_request(
+                            "/auth/reset-password",
+                            method="POST",
+                            data={
+                                "email": reset_email.strip(),
+                                "otp": reset_otp,
+                                "new_password": new_password,
+                            },
+                        )
+                        st.success(result["message"])
+                    except (ValueError, ConnectionError) as exc:
+                        st.error(str(exc))
 
     with register_tab:
 

@@ -6,7 +6,7 @@ product insights, and notification management.
 
 ## Features
 
-- User registration, login, logout, and account deletion
+- User registration, login, password recovery, logout, and account deletion
 - Multiple businesses per owner
 - CSV and Excel sales uploads
 - Persistent, business-scoped sales and inventory records
@@ -72,9 +72,12 @@ Required Vercel environment variables:
 - `API_BASE_URL` — `https://<deployment-domain>/api`
 
 Add these in Vercel Project Settings → Environment Variables, not in source.
-Add provider credentials (`SMTP_*`, Twilio or Meta WhatsApp variables) only if
-outbound notifications are needed. Business owners enter their own notification
-recipients in the app after deployment.
+Password recovery requires SMTP credentials (`SMTP_HOST`, `SMTP_PORT`,
+`SMTP_USERNAME`, `SMTP_PASSWORD`, and `SMTP_FROM`) so the API can email users a
+cryptographically random six-digit OTP. The code expires after five minutes and
+is valid for one use. Configure these in Vercel Project Settings → Environment
+Variables before deploying. Twilio or Meta WhatsApp credentials are optional;
+business owners enter their own notification recipients in the app.
 
 Deployment steps:
 

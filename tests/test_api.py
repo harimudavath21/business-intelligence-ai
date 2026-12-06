@@ -119,6 +119,130 @@ def test_user_can_register_login_and_fetch_profile(api_client):
     assert response.json()["email"] == "owner@example.test"
 
 
+def test_password_recovery_sends_and_consumes_one_time_otp(
+    api_client,
+    monkeypatch,
+):
+    import backend.main as auth_routes
+
+    delivered = []
+
+    def fake_send_email(email, subject, body):
+        delivered.append((email, subject, body))
+        return True, "sent"
+
+    monkeypatch.setattr(auth_routes, "send_email", fake_send_email)
+    create_owner(api_client, "recover@example.test")
+
+    requested = api_client.post(
+        "/auth/forgot-password",
+        json={"email": "RECOVER@example.test"},
+    )
+    assert requested.status_code == 202
+    assert "If an account exists" in requested.json()["message"]
+    assert len(delivered) == 1
+    otp = delivered[0][2].split("is ")[1].split(".")[0]
+    assert len(otp) == 6 and otp.isdigit()
+
+    reset = api_client.post(
+        "/auth/reset-password",
+        json={
+            "email": "recover@example.test",
+            "otp": otp,
+            "new_password": "updated-password-456",
+        },
+    )
+    assert reset.status_code == 200
+
+    old_password_login = api_client.post(
+        "/auth/login",
+        json={
+            "email": "recover@example.test",
+            "password": "test-password-123",
+        },
+    )
+    assert old_password_login.status_code == 401
+
+    new_password_login = api_client.post(
+        "/auth/login",
+        json={
+            "email": "recover@example.test",
+            "password": "updated-password-456",
+        },
+    )
+    assert new_password_login.status_code == 200
+
+    reused_code = api_client.post(
+        "/auth/reset-password",
+        json={
+            "email": "recover@example.test",
+            "otp": otp,
+            "new_password": "another-password-789",
+        },
+    )
+    assert reused_code.status_code == 400
+
+
+def test_password_recovery_code_expires_after_five_minutes(
+    api_client,
+    monkeypatch,
+):
+    from datetime import datetime, timedelta, timezone
+
+    import backend.main as auth_routes
+    from database.models import PasswordResetOTP
+
+    delivered = []
+
+    def fake_send_email(email, subject, body):
+        delivered.append(body)
+        return True, "sent"
+
+    monkeypatch.setattr(auth_routes, "send_email", fake_send_email)
+    create_owner(api_client, "expired@example.test")
+    api_client.post(
+        "/auth/forgot-password",
+        json={"email": "expired@example.test"},
+    )
+    otp = delivered[0].split("is ")[1].split(".")[0]
+
+    override = app.dependency_overrides[get_db]
+    db = next(override())
+    try:
+        record = db.query(PasswordResetOTP).one()
+        created_at = record.created_at
+        expires_at = record.expires_at
+        if created_at.tzinfo is None:
+            created_at = created_at.replace(tzinfo=timezone.utc)
+        if expires_at.tzinfo is None:
+            expires_at = expires_at.replace(tzinfo=timezone.utc)
+        assert 299 <= (expires_at - created_at).total_seconds() <= 300
+
+        record.expires_at = datetime.now(timezone.utc) - timedelta(seconds=1)
+        db.commit()
+    finally:
+        db.close()
+
+    response = api_client.post(
+        "/auth/reset-password",
+        json={
+            "email": "expired@example.test",
+            "otp": otp,
+            "new_password": "updated-password-456",
+        },
+    )
+    assert response.status_code == 400
+
+    old_password_login = api_client.post(
+        "/auth/login",
+        json={
+            "email": "expired@example.test",
+            "password": "test-password-123",
+        },
+    )
+    assert old_password_login.status_code == 200
+
+
 def test_user_cannot_access_another_owners_business(api_client):
     owner_token = create_owner(api_client, "first@example.test")
     other_token = create_owner(api_client, "second@example.test")
