@@ -1,0 +1,17 @@
+product_id,product_name,category,purchase_price,selling_price,current_stock,minimum_stock,maximum_stock,supplier,lead_time
+SKU-101,Organic Whole Milk 1L,Dairy & Bakery,2.4,3.99,28,40,240,MeadowFresh Farms,3
+SKU-102,Artisan Sourdough Loaf,Dairy & Bakery,2.1,4.75,0,25,140,Golden Crust Bakery,2
+SKU-103,Greek Yogurt 500g,Dairy & Bakery,1.95,3.8,75,25,180,MeadowFresh Farms,4
+SKU-201,Hass Avocados (3 Pack),Fresh Produce,2.6,4.99,18,30,180,GreenValley Produce,3
+SKU-202,Organic Baby Spinach 250g,Fresh Produce,1.4,3.2,62,25,160,GreenValley Produce,2
+SKU-203,Honeycrisp Apples 1kg,Fresh Produce,2.3,4.5,115,30,200,OrchardDirect Co.,4
+SKU-301,Cold Brew Coffee 330ml,Beverages,1.65,3.75,22,35,220,RoastLab Imports,5
+SKU-302,Sparkling Mineral Water 6-Pack,Beverages,3.1,6.49,420,40,250,Alpine Springs,6
+SKU-303,Fresh Pressed Orange Juice 1L,Beverages,2.8,5.6,48,25,150,CitrusGroves Ltd,3
+SKU-401,Extra Virgin Olive Oil 750ml,Pantry Staples,7.5,14.99,55,15,120,Mediterranean Foods,10
+SKU-402,Aged Basmati Rice 2kg,Pantry Staples,3.8,7.9,95,20,160,GrainCraft Distributors,7
+SKU-403,Classic Tomato Soup Can 400g,Pantry Staples,0.9,2.1,310,25,180,Harvest Pantry,7
+SKU-501,Roasted Sea Salt Almonds 200g,Snacks & Confectionery,3.2,6.8,14,20,140,NutriSnack Co.,5
+SKU-502,70% Dark Chocolate Bar 100g,Snacks & Confectionery,1.5,3.6,88,25,200,Cacao Artisans,5
+SKU-503,Kettle Cooked Truffle Chips 150g,Snacks & Confectionery,1.75,4.1,42,20,160,NutriSnack Co.,4
+SKU-601,Botanical Hand Wash 300ml,Household & Care,2.25,5.25,65,15,120,PureHome Essentials,8

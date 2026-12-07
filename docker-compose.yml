@@ -1,11 +1,44 @@
 services:
-  app:
-    build: .
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: business_intelligence_ai
+      POSTGRES_USER: bi_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_local}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bi_admin -d business_intelligence_ai"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    environment:
+      DATABASE_URL: postgresql+psycopg2://bi_admin:${POSTGRES_PASSWORD:-change_me_local}@postgres:5432/business_intelligence_ai
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-replace-with-secure-production-secret}
+      ALLOWED_ORIGINS: http://localhost:8501
     ports:
       - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.streamlit
+    environment:
+      API_BASE_URL: http://api:8000
+    ports:
       - "8501:8501"
-    env_file:
-      - .env
-    volumes:
-      - ./database:/app/database
-    restart: unless-stopped
+    depends_on:
+      - api
+
+volumes:
+  pg_data:

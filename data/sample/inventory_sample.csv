@@ -1,0 +1,481 @@
+inventory_id,product_id,product_name,stock_in,stock_out,available_stock,transaction_date,notes
+INV-5001,SKU-101,Organic Whole Milk 1L,192,176,32,2025-10-13,Scheduled bi-weekly warehouse cycle
+INV-5002,SKU-102,Artisan Sourdough Loaf,132,121,2,2025-10-13,Scheduled bi-weekly warehouse cycle
+INV-5003,SKU-103,Greek Yogurt 500g,108,99,77,2025-10-13,Scheduled bi-weekly warehouse cycle
+INV-5004,SKU-201,Hass Avocados (3 Pack),144,132,21,2025-10-13,Scheduled bi-weekly warehouse cycle
+INV-5005,SKU-202,Organic Baby Spinach 250g,120,110,64,2025-10-13,Scheduled bi-weekly warehouse cycle
+INV-5006,SKU-203,Honeycrisp Apples 1kg,108,99,117,2025-10-13,Scheduled bi-weekly warehouse cycle
+INV-5007,SKU-301,Cold Brew Coffee 330ml,156,143,25,2025-10-13,Scheduled bi-weekly warehouse cycle
+INV-5008,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2025-10-13,Scheduled bi-weekly warehouse cycle
+INV-5009,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2025-10-13,Scheduled bi-weekly warehouse cycle
+INV-5010,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2025-10-13,Scheduled bi-weekly warehouse cycle
+INV-5011,SKU-402,Aged Basmati Rice 2kg,72,66,96,2025-10-13,Scheduled bi-weekly warehouse cycle
+INV-5012,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2025-10-13,Scheduled bi-weekly warehouse cycle
+INV-5013,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2025-10-13,Scheduled bi-weekly warehouse cycle
+INV-5014,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2025-10-13,Scheduled bi-weekly warehouse cycle
+INV-5015,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2025-10-13,Scheduled bi-weekly warehouse cycle
+INV-5016,SKU-601,Botanical Hand Wash 300ml,48,44,66,2025-10-13,Scheduled bi-weekly warehouse cycle
+INV-5017,SKU-101,Organic Whole Milk 1L,192,176,32,2025-10-27,Scheduled bi-weekly warehouse cycle
+INV-5018,SKU-102,Artisan Sourdough Loaf,132,121,2,2025-10-27,Scheduled bi-weekly warehouse cycle
+INV-5019,SKU-103,Greek Yogurt 500g,108,99,77,2025-10-27,Scheduled bi-weekly warehouse cycle
+INV-5020,SKU-201,Hass Avocados (3 Pack),144,132,21,2025-10-27,Scheduled bi-weekly warehouse cycle
+INV-5021,SKU-202,Organic Baby Spinach 250g,120,110,64,2025-10-27,Scheduled bi-weekly warehouse cycle
+INV-5022,SKU-203,Honeycrisp Apples 1kg,108,99,117,2025-10-27,Scheduled bi-weekly warehouse cycle
+INV-5023,SKU-301,Cold Brew Coffee 330ml,156,143,25,2025-10-27,Scheduled bi-weekly warehouse cycle
+INV-5024,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2025-10-27,Scheduled bi-weekly warehouse cycle
+INV-5025,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2025-10-27,Scheduled bi-weekly warehouse cycle
+INV-5026,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2025-10-27,Scheduled bi-weekly warehouse cycle
+INV-5027,SKU-402,Aged Basmati Rice 2kg,72,66,96,2025-10-27,Scheduled bi-weekly warehouse cycle
+INV-5028,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2025-10-27,Scheduled bi-weekly warehouse cycle
+INV-5029,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2025-10-27,Scheduled bi-weekly warehouse cycle
+INV-5030,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2025-10-27,Scheduled bi-weekly warehouse cycle
+INV-5031,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2025-10-27,Scheduled bi-weekly warehouse cycle
+INV-5032,SKU-601,Botanical Hand Wash 300ml,48,44,66,2025-10-27,Scheduled bi-weekly warehouse cycle
+INV-5033,SKU-101,Organic Whole Milk 1L,192,176,32,2025-11-10,Scheduled bi-weekly warehouse cycle
+INV-5034,SKU-102,Artisan Sourdough Loaf,132,121,2,2025-11-10,Scheduled bi-weekly warehouse cycle
+INV-5035,SKU-103,Greek Yogurt 500g,108,99,77,2025-11-10,Scheduled bi-weekly warehouse cycle
+INV-5036,SKU-201,Hass Avocados (3 Pack),144,132,21,2025-11-10,Scheduled bi-weekly warehouse cycle
+INV-5037,SKU-202,Organic Baby Spinach 250g,120,110,64,2025-11-10,Scheduled bi-weekly warehouse cycle
+INV-5038,SKU-203,Honeycrisp Apples 1kg,108,99,117,2025-11-10,Scheduled bi-weekly warehouse cycle
+INV-5039,SKU-301,Cold Brew Coffee 330ml,156,143,25,2025-11-10,Scheduled bi-weekly warehouse cycle
+INV-5040,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2025-11-10,Scheduled bi-weekly warehouse cycle
+INV-5041,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2025-11-10,Scheduled bi-weekly warehouse cycle
+INV-5042,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2025-11-10,Scheduled bi-weekly warehouse cycle
+INV-5043,SKU-402,Aged Basmati Rice 2kg,72,66,96,2025-11-10,Scheduled bi-weekly warehouse cycle
+INV-5044,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2025-11-10,Scheduled bi-weekly warehouse cycle
+INV-5045,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2025-11-10,Scheduled bi-weekly warehouse cycle
+INV-5046,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2025-11-10,Scheduled bi-weekly warehouse cycle
+INV-5047,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2025-11-10,Scheduled bi-weekly warehouse cycle
+INV-5048,SKU-601,Botanical Hand Wash 300ml,48,44,66,2025-11-10,Scheduled bi-weekly warehouse cycle
+INV-5049,SKU-101,Organic Whole Milk 1L,192,176,32,2025-11-24,Scheduled bi-weekly warehouse cycle
+INV-5050,SKU-102,Artisan Sourdough Loaf,132,121,2,2025-11-24,Scheduled bi-weekly warehouse cycle
+INV-5051,SKU-103,Greek Yogurt 500g,108,99,77,2025-11-24,Scheduled bi-weekly warehouse cycle
+INV-5052,SKU-201,Hass Avocados (3 Pack),144,132,21,2025-11-24,Scheduled bi-weekly warehouse cycle
+INV-5053,SKU-202,Organic Baby Spinach 250g,120,110,64,2025-11-24,Scheduled bi-weekly warehouse cycle
+INV-5054,SKU-203,Honeycrisp Apples 1kg,108,99,117,2025-11-24,Scheduled bi-weekly warehouse cycle
+INV-5055,SKU-301,Cold Brew Coffee 330ml,156,143,25,2025-11-24,Scheduled bi-weekly warehouse cycle
+INV-5056,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2025-11-24,Scheduled bi-weekly warehouse cycle
+INV-5057,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2025-11-24,Scheduled bi-weekly warehouse cycle
+INV-5058,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2025-11-24,Scheduled bi-weekly warehouse cycle
+INV-5059,SKU-402,Aged Basmati Rice 2kg,72,66,96,2025-11-24,Scheduled bi-weekly warehouse cycle
+INV-5060,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2025-11-24,Scheduled bi-weekly warehouse cycle
+INV-5061,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2025-11-24,Scheduled bi-weekly warehouse cycle
+INV-5062,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2025-11-24,Scheduled bi-weekly warehouse cycle
+INV-5063,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2025-11-24,Scheduled bi-weekly warehouse cycle
+INV-5064,SKU-601,Botanical Hand Wash 300ml,48,44,66,2025-11-24,Scheduled bi-weekly warehouse cycle
+INV-5065,SKU-101,Organic Whole Milk 1L,192,176,32,2025-12-08,Scheduled bi-weekly warehouse cycle
+INV-5066,SKU-102,Artisan Sourdough Loaf,132,121,2,2025-12-08,Scheduled bi-weekly warehouse cycle
+INV-5067,SKU-103,Greek Yogurt 500g,108,99,77,2025-12-08,Scheduled bi-weekly warehouse cycle
+INV-5068,SKU-201,Hass Avocados (3 Pack),144,132,21,2025-12-08,Scheduled bi-weekly warehouse cycle
+INV-5069,SKU-202,Organic Baby Spinach 250g,120,110,64,2025-12-08,Scheduled bi-weekly warehouse cycle
+INV-5070,SKU-203,Honeycrisp Apples 1kg,108,99,117,2025-12-08,Scheduled bi-weekly warehouse cycle
+INV-5071,SKU-301,Cold Brew Coffee 330ml,156,143,25,2025-12-08,Scheduled bi-weekly warehouse cycle
+INV-5072,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2025-12-08,Scheduled bi-weekly warehouse cycle
+INV-5073,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2025-12-08,Scheduled bi-weekly warehouse cycle
+INV-5074,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2025-12-08,Scheduled bi-weekly warehouse cycle
+INV-5075,SKU-402,Aged Basmati Rice 2kg,72,66,96,2025-12-08,Scheduled bi-weekly warehouse cycle
+INV-5076,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2025-12-08,Scheduled bi-weekly warehouse cycle
+INV-5077,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2025-12-08,Scheduled bi-weekly warehouse cycle
+INV-5078,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2025-12-08,Scheduled bi-weekly warehouse cycle
+INV-5079,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2025-12-08,Scheduled bi-weekly warehouse cycle
+INV-5080,SKU-601,Botanical Hand Wash 300ml,48,44,66,2025-12-08,Scheduled bi-weekly warehouse cycle
+INV-5081,SKU-101,Organic Whole Milk 1L,192,176,32,2025-12-22,Scheduled bi-weekly warehouse cycle
+INV-5082,SKU-102,Artisan Sourdough Loaf,132,121,2,2025-12-22,Scheduled bi-weekly warehouse cycle
+INV-5083,SKU-103,Greek Yogurt 500g,108,99,77,2025-12-22,Scheduled bi-weekly warehouse cycle
+INV-5084,SKU-201,Hass Avocados (3 Pack),144,132,21,2025-12-22,Scheduled bi-weekly warehouse cycle
+INV-5085,SKU-202,Organic Baby Spinach 250g,120,110,64,2025-12-22,Scheduled bi-weekly warehouse cycle
+INV-5086,SKU-203,Honeycrisp Apples 1kg,108,99,117,2025-12-22,Scheduled bi-weekly warehouse cycle
+INV-5087,SKU-301,Cold Brew Coffee 330ml,156,143,25,2025-12-22,Scheduled bi-weekly warehouse cycle
+INV-5088,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2025-12-22,Scheduled bi-weekly warehouse cycle
+INV-5089,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2025-12-22,Scheduled bi-weekly warehouse cycle
+INV-5090,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2025-12-22,Scheduled bi-weekly warehouse cycle
+INV-5091,SKU-402,Aged Basmati Rice 2kg,72,66,96,2025-12-22,Scheduled bi-weekly warehouse cycle
+INV-5092,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2025-12-22,Scheduled bi-weekly warehouse cycle
+INV-5093,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2025-12-22,Scheduled bi-weekly warehouse cycle
+INV-5094,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2025-12-22,Scheduled bi-weekly warehouse cycle
+INV-5095,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2025-12-22,Scheduled bi-weekly warehouse cycle
+INV-5096,SKU-601,Botanical Hand Wash 300ml,48,44,66,2025-12-22,Scheduled bi-weekly warehouse cycle
+INV-5097,SKU-101,Organic Whole Milk 1L,192,176,32,2026-01-05,Scheduled bi-weekly warehouse cycle
+INV-5098,SKU-102,Artisan Sourdough Loaf,132,121,2,2026-01-05,Scheduled bi-weekly warehouse cycle
+INV-5099,SKU-103,Greek Yogurt 500g,108,99,77,2026-01-05,Scheduled bi-weekly warehouse cycle
+INV-5100,SKU-201,Hass Avocados (3 Pack),144,132,21,2026-01-05,Scheduled bi-weekly warehouse cycle
+INV-5101,SKU-202,Organic Baby Spinach 250g,120,110,64,2026-01-05,Scheduled bi-weekly warehouse cycle
+INV-5102,SKU-203,Honeycrisp Apples 1kg,108,99,117,2026-01-05,Scheduled bi-weekly warehouse cycle
+INV-5103,SKU-301,Cold Brew Coffee 330ml,156,143,25,2026-01-05,Scheduled bi-weekly warehouse cycle
+INV-5104,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2026-01-05,Scheduled bi-weekly warehouse cycle
+INV-5105,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2026-01-05,Scheduled bi-weekly warehouse cycle
+INV-5106,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2026-01-05,Scheduled bi-weekly warehouse cycle
+INV-5107,SKU-402,Aged Basmati Rice 2kg,72,66,96,2026-01-05,Scheduled bi-weekly warehouse cycle
+INV-5108,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2026-01-05,Scheduled bi-weekly warehouse cycle
+INV-5109,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2026-01-05,Scheduled bi-weekly warehouse cycle
+INV-5110,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2026-01-05,Scheduled bi-weekly warehouse cycle
+INV-5111,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2026-01-05,Scheduled bi-weekly warehouse cycle
+INV-5112,SKU-601,Botanical Hand Wash 300ml,48,44,66,2026-01-05,Scheduled bi-weekly warehouse cycle
+INV-5113,SKU-101,Organic Whole Milk 1L,192,176,32,2026-01-19,Scheduled bi-weekly warehouse cycle
+INV-5114,SKU-102,Artisan Sourdough Loaf,132,121,2,2026-01-19,Scheduled bi-weekly warehouse cycle
+INV-5115,SKU-103,Greek Yogurt 500g,108,99,77,2026-01-19,Scheduled bi-weekly warehouse cycle
+INV-5116,SKU-201,Hass Avocados (3 Pack),144,132,21,2026-01-19,Scheduled bi-weekly warehouse cycle
+INV-5117,SKU-202,Organic Baby Spinach 250g,120,110,64,2026-01-19,Scheduled bi-weekly warehouse cycle
+INV-5118,SKU-203,Honeycrisp Apples 1kg,108,99,117,2026-01-19,Scheduled bi-weekly warehouse cycle
+INV-5119,SKU-301,Cold Brew Coffee 330ml,156,143,25,2026-01-19,Scheduled bi-weekly warehouse cycle
+INV-5120,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2026-01-19,Scheduled bi-weekly warehouse cycle
+INV-5121,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2026-01-19,Scheduled bi-weekly warehouse cycle
+INV-5122,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2026-01-19,Scheduled bi-weekly warehouse cycle
+INV-5123,SKU-402,Aged Basmati Rice 2kg,72,66,96,2026-01-19,Scheduled bi-weekly warehouse cycle
+INV-5124,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2026-01-19,Scheduled bi-weekly warehouse cycle
+INV-5125,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2026-01-19,Scheduled bi-weekly warehouse cycle
+INV-5126,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2026-01-19,Scheduled bi-weekly warehouse cycle
+INV-5127,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2026-01-19,Scheduled bi-weekly warehouse cycle
+INV-5128,SKU-601,Botanical Hand Wash 300ml,48,44,66,2026-01-19,Scheduled bi-weekly warehouse cycle
+INV-5129,SKU-101,Organic Whole Milk 1L,192,176,32,2026-02-02,Scheduled bi-weekly warehouse cycle
+INV-5130,SKU-102,Artisan Sourdough Loaf,132,121,2,2026-02-02,Scheduled bi-weekly warehouse cycle
+INV-5131,SKU-103,Greek Yogurt 500g,108,99,77,2026-02-02,Scheduled bi-weekly warehouse cycle
+INV-5132,SKU-201,Hass Avocados (3 Pack),144,132,21,2026-02-02,Scheduled bi-weekly warehouse cycle
+INV-5133,SKU-202,Organic Baby Spinach 250g,120,110,64,2026-02-02,Scheduled bi-weekly warehouse cycle
+INV-5134,SKU-203,Honeycrisp Apples 1kg,108,99,117,2026-02-02,Scheduled bi-weekly warehouse cycle
+INV-5135,SKU-301,Cold Brew Coffee 330ml,156,143,25,2026-02-02,Scheduled bi-weekly warehouse cycle
+INV-5136,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2026-02-02,Scheduled bi-weekly warehouse cycle
+INV-5137,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2026-02-02,Scheduled bi-weekly warehouse cycle
+INV-5138,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2026-02-02,Scheduled bi-weekly warehouse cycle
+INV-5139,SKU-402,Aged Basmati Rice 2kg,72,66,96,2026-02-02,Scheduled bi-weekly warehouse cycle
+INV-5140,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2026-02-02,Scheduled bi-weekly warehouse cycle
+INV-5141,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2026-02-02,Scheduled bi-weekly warehouse cycle
+INV-5142,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2026-02-02,Scheduled bi-weekly warehouse cycle
+INV-5143,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2026-02-02,Scheduled bi-weekly warehouse cycle
+INV-5144,SKU-601,Botanical Hand Wash 300ml,48,44,66,2026-02-02,Scheduled bi-weekly warehouse cycle
+INV-5145,SKU-101,Organic Whole Milk 1L,192,176,32,2026-02-16,Scheduled bi-weekly warehouse cycle
+INV-5146,SKU-102,Artisan Sourdough Loaf,132,121,2,2026-02-16,Scheduled bi-weekly warehouse cycle
+INV-5147,SKU-103,Greek Yogurt 500g,108,99,77,2026-02-16,Scheduled bi-weekly warehouse cycle
+INV-5148,SKU-201,Hass Avocados (3 Pack),144,132,21,2026-02-16,Scheduled bi-weekly warehouse cycle
+INV-5149,SKU-202,Organic Baby Spinach 250g,120,110,64,2026-02-16,Scheduled bi-weekly warehouse cycle
+INV-5150,SKU-203,Honeycrisp Apples 1kg,108,99,117,2026-02-16,Scheduled bi-weekly warehouse cycle
+INV-5151,SKU-301,Cold Brew Coffee 330ml,156,143,25,2026-02-16,Scheduled bi-weekly warehouse cycle
+INV-5152,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2026-02-16,Scheduled bi-weekly warehouse cycle
+INV-5153,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2026-02-16,Scheduled bi-weekly warehouse cycle
+INV-5154,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2026-02-16,Scheduled bi-weekly warehouse cycle
+INV-5155,SKU-402,Aged Basmati Rice 2kg,72,66,96,2026-02-16,Scheduled bi-weekly warehouse cycle
+INV-5156,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2026-02-16,Scheduled bi-weekly warehouse cycle
+INV-5157,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2026-02-16,Scheduled bi-weekly warehouse cycle
+INV-5158,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2026-02-16,Scheduled bi-weekly warehouse cycle
+INV-5159,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2026-02-16,Scheduled bi-weekly warehouse cycle
+INV-5160,SKU-601,Botanical Hand Wash 300ml,48,44,66,2026-02-16,Scheduled bi-weekly warehouse cycle
+INV-5161,SKU-101,Organic Whole Milk 1L,192,176,32,2026-03-02,Scheduled bi-weekly warehouse cycle
+INV-5162,SKU-102,Artisan Sourdough Loaf,132,121,2,2026-03-02,Scheduled bi-weekly warehouse cycle
+INV-5163,SKU-103,Greek Yogurt 500g,108,99,77,2026-03-02,Scheduled bi-weekly warehouse cycle
+INV-5164,SKU-201,Hass Avocados (3 Pack),144,132,21,2026-03-02,Scheduled bi-weekly warehouse cycle
+INV-5165,SKU-202,Organic Baby Spinach 250g,120,110,64,2026-03-02,Scheduled bi-weekly warehouse cycle
+INV-5166,SKU-203,Honeycrisp Apples 1kg,108,99,117,2026-03-02,Scheduled bi-weekly warehouse cycle
+INV-5167,SKU-301,Cold Brew Coffee 330ml,156,143,25,2026-03-02,Scheduled bi-weekly warehouse cycle
+INV-5168,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2026-03-02,Scheduled bi-weekly warehouse cycle
+INV-5169,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2026-03-02,Scheduled bi-weekly warehouse cycle
+INV-5170,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2026-03-02,Scheduled bi-weekly warehouse cycle
+INV-5171,SKU-402,Aged Basmati Rice 2kg,72,66,96,2026-03-02,Scheduled bi-weekly warehouse cycle
+INV-5172,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2026-03-02,Scheduled bi-weekly warehouse cycle
+INV-5173,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2026-03-02,Scheduled bi-weekly warehouse cycle
+INV-5174,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2026-03-02,Scheduled bi-weekly warehouse cycle
+INV-5175,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2026-03-02,Scheduled bi-weekly warehouse cycle
+INV-5176,SKU-601,Botanical Hand Wash 300ml,48,44,66,2026-03-02,Scheduled bi-weekly warehouse cycle
+INV-5177,SKU-101,Organic Whole Milk 1L,192,176,32,2026-03-16,Scheduled bi-weekly warehouse cycle
+INV-5178,SKU-102,Artisan Sourdough Loaf,132,121,2,2026-03-16,Scheduled bi-weekly warehouse cycle
+INV-5179,SKU-103,Greek Yogurt 500g,108,99,77,2026-03-16,Scheduled bi-weekly warehouse cycle
+INV-5180,SKU-201,Hass Avocados (3 Pack),144,132,21,2026-03-16,Scheduled bi-weekly warehouse cycle
+INV-5181,SKU-202,Organic Baby Spinach 250g,120,110,64,2026-03-16,Scheduled bi-weekly warehouse cycle
+INV-5182,SKU-203,Honeycrisp Apples 1kg,108,99,117,2026-03-16,Scheduled bi-weekly warehouse cycle
+INV-5183,SKU-301,Cold Brew Coffee 330ml,156,143,25,2026-03-16,Scheduled bi-weekly warehouse cycle
+INV-5184,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2026-03-16,Scheduled bi-weekly warehouse cycle
+INV-5185,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2026-03-16,Scheduled bi-weekly warehouse cycle
+INV-5186,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2026-03-16,Scheduled bi-weekly warehouse cycle
+INV-5187,SKU-402,Aged Basmati Rice 2kg,72,66,96,2026-03-16,Scheduled bi-weekly warehouse cycle
+INV-5188,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2026-03-16,Scheduled bi-weekly warehouse cycle
+INV-5189,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2026-03-16,Scheduled bi-weekly warehouse cycle
+INV-5190,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2026-03-16,Scheduled bi-weekly warehouse cycle
+INV-5191,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2026-03-16,Scheduled bi-weekly warehouse cycle
+INV-5192,SKU-601,Botanical Hand Wash 300ml,48,44,66,2026-03-16,Scheduled bi-weekly warehouse cycle
+INV-5193,SKU-101,Organic Whole Milk 1L,192,176,32,2026-03-30,Scheduled bi-weekly warehouse cycle
+INV-5194,SKU-102,Artisan Sourdough Loaf,132,121,2,2026-03-30,Scheduled bi-weekly warehouse cycle
+INV-5195,SKU-103,Greek Yogurt 500g,108,99,77,2026-03-30,Scheduled bi-weekly warehouse cycle
+INV-5196,SKU-201,Hass Avocados (3 Pack),144,132,21,2026-03-30,Scheduled bi-weekly warehouse cycle
+INV-5197,SKU-202,Organic Baby Spinach 250g,120,110,64,2026-03-30,Scheduled bi-weekly warehouse cycle
+INV-5198,SKU-203,Honeycrisp Apples 1kg,108,99,117,2026-03-30,Scheduled bi-weekly warehouse cycle
+INV-5199,SKU-301,Cold Brew Coffee 330ml,156,143,25,2026-03-30,Scheduled bi-weekly warehouse cycle
+INV-5200,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2026-03-30,Scheduled bi-weekly warehouse cycle
+INV-5201,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2026-03-30,Scheduled bi-weekly warehouse cycle
+INV-5202,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2026-03-30,Scheduled bi-weekly warehouse cycle
+INV-5203,SKU-402,Aged Basmati Rice 2kg,72,66,96,2026-03-30,Scheduled bi-weekly warehouse cycle
+INV-5204,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2026-03-30,Scheduled bi-weekly warehouse cycle
+INV-5205,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2026-03-30,Scheduled bi-weekly warehouse cycle
+INV-5206,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2026-03-30,Scheduled bi-weekly warehouse cycle
+INV-5207,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2026-03-30,Scheduled bi-weekly warehouse cycle
+INV-5208,SKU-601,Botanical Hand Wash 300ml,48,44,66,2026-03-30,Scheduled bi-weekly warehouse cycle
+INV-5209,SKU-101,Organic Whole Milk 1L,192,176,32,2026-04-13,Scheduled bi-weekly warehouse cycle
+INV-5210,SKU-102,Artisan Sourdough Loaf,132,121,2,2026-04-13,Scheduled bi-weekly warehouse cycle
+INV-5211,SKU-103,Greek Yogurt 500g,108,99,77,2026-04-13,Scheduled bi-weekly warehouse cycle
+INV-5212,SKU-201,Hass Avocados (3 Pack),144,132,21,2026-04-13,Scheduled bi-weekly warehouse cycle
+INV-5213,SKU-202,Organic Baby Spinach 250g,120,110,64,2026-04-13,Scheduled bi-weekly warehouse cycle
+INV-5214,SKU-203,Honeycrisp Apples 1kg,108,99,117,2026-04-13,Scheduled bi-weekly warehouse cycle
+INV-5215,SKU-301,Cold Brew Coffee 330ml,156,143,25,2026-04-13,Scheduled bi-weekly warehouse cycle
+INV-5216,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2026-04-13,Scheduled bi-weekly warehouse cycle
+INV-5217,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2026-04-13,Scheduled bi-weekly warehouse cycle
+INV-5218,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2026-04-13,Scheduled bi-weekly warehouse cycle
+INV-5219,SKU-402,Aged Basmati Rice 2kg,72,66,96,2026-04-13,Scheduled bi-weekly warehouse cycle
+INV-5220,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2026-04-13,Scheduled bi-weekly warehouse cycle
+INV-5221,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2026-04-13,Scheduled bi-weekly warehouse cycle
+INV-5222,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2026-04-13,Scheduled bi-weekly warehouse cycle
+INV-5223,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2026-04-13,Scheduled bi-weekly warehouse cycle
+INV-5224,SKU-601,Botanical Hand Wash 300ml,48,44,66,2026-04-13,Scheduled bi-weekly warehouse cycle
+INV-5225,SKU-101,Organic Whole Milk 1L,192,176,32,2026-04-27,Scheduled bi-weekly warehouse cycle
+INV-5226,SKU-102,Artisan Sourdough Loaf,132,121,2,2026-04-27,Scheduled bi-weekly warehouse cycle
+INV-5227,SKU-103,Greek Yogurt 500g,108,99,77,2026-04-27,Scheduled bi-weekly warehouse cycle
+INV-5228,SKU-201,Hass Avocados (3 Pack),144,132,21,2026-04-27,Scheduled bi-weekly warehouse cycle
+INV-5229,SKU-202,Organic Baby Spinach 250g,120,110,64,2026-04-27,Scheduled bi-weekly warehouse cycle
+INV-5230,SKU-203,Honeycrisp Apples 1kg,108,99,117,2026-04-27,Scheduled bi-weekly warehouse cycle
+INV-5231,SKU-301,Cold Brew Coffee 330ml,156,143,25,2026-04-27,Scheduled bi-weekly warehouse cycle
+INV-5232,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2026-04-27,Scheduled bi-weekly warehouse cycle
+INV-5233,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2026-04-27,Scheduled bi-weekly warehouse cycle
+INV-5234,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2026-04-27,Scheduled bi-weekly warehouse cycle
+INV-5235,SKU-402,Aged Basmati Rice 2kg,72,66,96,2026-04-27,Scheduled bi-weekly warehouse cycle
+INV-5236,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2026-04-27,Scheduled bi-weekly warehouse cycle
+INV-5237,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2026-04-27,Scheduled bi-weekly warehouse cycle
+INV-5238,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2026-04-27,Scheduled bi-weekly warehouse cycle
+INV-5239,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2026-04-27,Scheduled bi-weekly warehouse cycle
+INV-5240,SKU-601,Botanical Hand Wash 300ml,48,44,66,2026-04-27,Scheduled bi-weekly warehouse cycle
+INV-5241,SKU-101,Organic Whole Milk 1L,192,176,32,2026-05-11,Scheduled bi-weekly warehouse cycle
+INV-5242,SKU-102,Artisan Sourdough Loaf,132,121,2,2026-05-11,Scheduled bi-weekly warehouse cycle
+INV-5243,SKU-103,Greek Yogurt 500g,108,99,77,2026-05-11,Scheduled bi-weekly warehouse cycle
+INV-5244,SKU-201,Hass Avocados (3 Pack),144,132,21,2026-05-11,Scheduled bi-weekly warehouse cycle
+INV-5245,SKU-202,Organic Baby Spinach 250g,120,110,64,2026-05-11,Scheduled bi-weekly warehouse cycle
+INV-5246,SKU-203,Honeycrisp Apples 1kg,108,99,117,2026-05-11,Scheduled bi-weekly warehouse cycle
+INV-5247,SKU-301,Cold Brew Coffee 330ml,156,143,25,2026-05-11,Scheduled bi-weekly warehouse cycle
+INV-5248,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2026-05-11,Scheduled bi-weekly warehouse cycle
+INV-5249,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2026-05-11,Scheduled bi-weekly warehouse cycle
+INV-5250,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2026-05-11,Scheduled bi-weekly warehouse cycle
+INV-5251,SKU-402,Aged Basmati Rice 2kg,72,66,96,2026-05-11,Scheduled bi-weekly warehouse cycle
+INV-5252,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2026-05-11,Scheduled bi-weekly warehouse cycle
+INV-5253,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2026-05-11,Scheduled bi-weekly warehouse cycle
+INV-5254,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2026-05-11,Scheduled bi-weekly warehouse cycle
+INV-5255,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2026-05-11,Scheduled bi-weekly warehouse cycle
+INV-5256,SKU-601,Botanical Hand Wash 300ml,48,44,66,2026-05-11,Scheduled bi-weekly warehouse cycle
+INV-5257,SKU-101,Organic Whole Milk 1L,192,176,32,2026-05-25,Scheduled bi-weekly warehouse cycle
+INV-5258,SKU-102,Artisan Sourdough Loaf,132,121,2,2026-05-25,Scheduled bi-weekly warehouse cycle
+INV-5259,SKU-103,Greek Yogurt 500g,108,99,77,2026-05-25,Scheduled bi-weekly warehouse cycle
+INV-5260,SKU-201,Hass Avocados (3 Pack),144,132,21,2026-05-25,Scheduled bi-weekly warehouse cycle
+INV-5261,SKU-202,Organic Baby Spinach 250g,120,110,64,2026-05-25,Scheduled bi-weekly warehouse cycle
+INV-5262,SKU-203,Honeycrisp Apples 1kg,108,99,117,2026-05-25,Scheduled bi-weekly warehouse cycle
+INV-5263,SKU-301,Cold Brew Coffee 330ml,156,143,25,2026-05-25,Scheduled bi-weekly warehouse cycle
+INV-5264,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2026-05-25,Scheduled bi-weekly warehouse cycle
+INV-5265,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2026-05-25,Scheduled bi-weekly warehouse cycle
+INV-5266,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2026-05-25,Scheduled bi-weekly warehouse cycle
+INV-5267,SKU-402,Aged Basmati Rice 2kg,72,66,96,2026-05-25,Scheduled bi-weekly warehouse cycle
+INV-5268,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2026-05-25,Scheduled bi-weekly warehouse cycle
+INV-5269,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2026-05-25,Scheduled bi-weekly warehouse cycle
+INV-5270,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2026-05-25,Scheduled bi-weekly warehouse cycle
+INV-5271,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2026-05-25,Scheduled bi-weekly warehouse cycle
+INV-5272,SKU-601,Botanical Hand Wash 300ml,48,44,66,2026-05-25,Scheduled bi-weekly warehouse cycle
+INV-5273,SKU-101,Organic Whole Milk 1L,192,176,32,2026-06-08,Scheduled bi-weekly warehouse cycle
+INV-5274,SKU-102,Artisan Sourdough Loaf,132,121,2,2026-06-08,Scheduled bi-weekly warehouse cycle
+INV-5275,SKU-103,Greek Yogurt 500g,108,99,77,2026-06-08,Scheduled bi-weekly warehouse cycle
+INV-5276,SKU-201,Hass Avocados (3 Pack),144,132,21,2026-06-08,Scheduled bi-weekly warehouse cycle
+INV-5277,SKU-202,Organic Baby Spinach 250g,120,110,64,2026-06-08,Scheduled bi-weekly warehouse cycle
+INV-5278,SKU-203,Honeycrisp Apples 1kg,108,99,117,2026-06-08,Scheduled bi-weekly warehouse cycle
+INV-5279,SKU-301,Cold Brew Coffee 330ml,156,143,25,2026-06-08,Scheduled bi-weekly warehouse cycle
+INV-5280,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2026-06-08,Scheduled bi-weekly warehouse cycle
+INV-5281,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2026-06-08,Scheduled bi-weekly warehouse cycle
+INV-5282,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2026-06-08,Scheduled bi-weekly warehouse cycle
+INV-5283,SKU-402,Aged Basmati Rice 2kg,72,66,96,2026-06-08,Scheduled bi-weekly warehouse cycle
+INV-5284,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2026-06-08,Scheduled bi-weekly warehouse cycle
+INV-5285,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2026-06-08,Scheduled bi-weekly warehouse cycle
+INV-5286,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2026-06-08,Scheduled bi-weekly warehouse cycle
+INV-5287,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2026-06-08,Scheduled bi-weekly warehouse cycle
+INV-5288,SKU-601,Botanical Hand Wash 300ml,48,44,66,2026-06-08,Scheduled bi-weekly warehouse cycle
+INV-5289,SKU-101,Organic Whole Milk 1L,192,176,32,2026-06-22,Scheduled bi-weekly warehouse cycle
+INV-5290,SKU-102,Artisan Sourdough Loaf,132,121,2,2026-06-22,Scheduled bi-weekly warehouse cycle
+INV-5291,SKU-103,Greek Yogurt 500g,108,99,77,2026-06-22,Scheduled bi-weekly warehouse cycle
+INV-5292,SKU-201,Hass Avocados (3 Pack),144,132,21,2026-06-22,Scheduled bi-weekly warehouse cycle
+INV-5293,SKU-202,Organic Baby Spinach 250g,120,110,64,2026-06-22,Scheduled bi-weekly warehouse cycle
+INV-5294,SKU-203,Honeycrisp Apples 1kg,108,99,117,2026-06-22,Scheduled bi-weekly warehouse cycle
+INV-5295,SKU-301,Cold Brew Coffee 330ml,156,143,25,2026-06-22,Scheduled bi-weekly warehouse cycle
+INV-5296,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2026-06-22,Scheduled bi-weekly warehouse cycle
+INV-5297,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2026-06-22,Scheduled bi-weekly warehouse cycle
+INV-5298,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2026-06-22,Scheduled bi-weekly warehouse cycle
+INV-5299,SKU-402,Aged Basmati Rice 2kg,72,66,96,2026-06-22,Scheduled bi-weekly warehouse cycle
+INV-5300,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2026-06-22,Scheduled bi-weekly warehouse cycle
+INV-5301,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2026-06-22,Scheduled bi-weekly warehouse cycle
+INV-5302,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2026-06-22,Scheduled bi-weekly warehouse cycle
+INV-5303,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2026-06-22,Scheduled bi-weekly warehouse cycle
+INV-5304,SKU-601,Botanical Hand Wash 300ml,48,44,66,2026-06-22,Scheduled bi-weekly warehouse cycle
+INV-5305,SKU-101,Organic Whole Milk 1L,192,176,32,2026-07-06,Scheduled bi-weekly warehouse cycle
+INV-5306,SKU-102,Artisan Sourdough Loaf,132,121,2,2026-07-06,Scheduled bi-weekly warehouse cycle
+INV-5307,SKU-103,Greek Yogurt 500g,108,99,77,2026-07-06,Scheduled bi-weekly warehouse cycle
+INV-5308,SKU-201,Hass Avocados (3 Pack),144,132,21,2026-07-06,Scheduled bi-weekly warehouse cycle
+INV-5309,SKU-202,Organic Baby Spinach 250g,120,110,64,2026-07-06,Scheduled bi-weekly warehouse cycle
+INV-5310,SKU-203,Honeycrisp Apples 1kg,108,99,117,2026-07-06,Scheduled bi-weekly warehouse cycle
+INV-5311,SKU-301,Cold Brew Coffee 330ml,156,143,25,2026-07-06,Scheduled bi-weekly warehouse cycle
+INV-5312,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2026-07-06,Scheduled bi-weekly warehouse cycle
+INV-5313,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2026-07-06,Scheduled bi-weekly warehouse cycle
+INV-5314,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2026-07-06,Scheduled bi-weekly warehouse cycle
+INV-5315,SKU-402,Aged Basmati Rice 2kg,72,66,96,2026-07-06,Scheduled bi-weekly warehouse cycle
+INV-5316,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2026-07-06,Scheduled bi-weekly warehouse cycle
+INV-5317,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2026-07-06,Scheduled bi-weekly warehouse cycle
+INV-5318,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2026-07-06,Scheduled bi-weekly warehouse cycle
+INV-5319,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2026-07-06,Scheduled bi-weekly warehouse cycle
+INV-5320,SKU-601,Botanical Hand Wash 300ml,48,44,66,2026-07-06,Scheduled bi-weekly warehouse cycle
+INV-5321,SKU-101,Organic Whole Milk 1L,192,176,32,2026-07-20,Scheduled bi-weekly warehouse cycle
+INV-5322,SKU-102,Artisan Sourdough Loaf,132,121,2,2026-07-20,Scheduled bi-weekly warehouse cycle
+INV-5323,SKU-103,Greek Yogurt 500g,108,99,77,2026-07-20,Scheduled bi-weekly warehouse cycle
+INV-5324,SKU-201,Hass Avocados (3 Pack),144,132,21,2026-07-20,Scheduled bi-weekly warehouse cycle
+INV-5325,SKU-202,Organic Baby Spinach 250g,120,110,64,2026-07-20,Scheduled bi-weekly warehouse cycle
+INV-5326,SKU-203,Honeycrisp Apples 1kg,108,99,117,2026-07-20,Scheduled bi-weekly warehouse cycle
+INV-5327,SKU-301,Cold Brew Coffee 330ml,156,143,25,2026-07-20,Scheduled bi-weekly warehouse cycle
+INV-5328,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2026-07-20,Scheduled bi-weekly warehouse cycle
+INV-5329,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2026-07-20,Scheduled bi-weekly warehouse cycle
+INV-5330,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2026-07-20,Scheduled bi-weekly warehouse cycle
+INV-5331,SKU-402,Aged Basmati Rice 2kg,72,66,96,2026-07-20,Scheduled bi-weekly warehouse cycle
+INV-5332,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2026-07-20,Scheduled bi-weekly warehouse cycle
+INV-5333,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2026-07-20,Scheduled bi-weekly warehouse cycle
+INV-5334,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2026-07-20,Scheduled bi-weekly warehouse cycle
+INV-5335,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2026-07-20,Scheduled bi-weekly warehouse cycle
+INV-5336,SKU-601,Botanical Hand Wash 300ml,48,44,66,2026-07-20,Scheduled bi-weekly warehouse cycle
+INV-5337,SKU-101,Organic Whole Milk 1L,192,176,32,2026-08-03,Scheduled bi-weekly warehouse cycle
+INV-5338,SKU-102,Artisan Sourdough Loaf,132,121,2,2026-08-03,Scheduled bi-weekly warehouse cycle
+INV-5339,SKU-103,Greek Yogurt 500g,108,99,77,2026-08-03,Scheduled bi-weekly warehouse cycle
+INV-5340,SKU-201,Hass Avocados (3 Pack),144,132,21,2026-08-03,Scheduled bi-weekly warehouse cycle
+INV-5341,SKU-202,Organic Baby Spinach 250g,120,110,64,2026-08-03,Scheduled bi-weekly warehouse cycle
+INV-5342,SKU-203,Honeycrisp Apples 1kg,108,99,117,2026-08-03,Scheduled bi-weekly warehouse cycle
+INV-5343,SKU-301,Cold Brew Coffee 330ml,156,143,25,2026-08-03,Scheduled bi-weekly warehouse cycle
+INV-5344,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2026-08-03,Scheduled bi-weekly warehouse cycle
+INV-5345,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2026-08-03,Scheduled bi-weekly warehouse cycle
+INV-5346,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2026-08-03,Scheduled bi-weekly warehouse cycle
+INV-5347,SKU-402,Aged Basmati Rice 2kg,72,66,96,2026-08-03,Scheduled bi-weekly warehouse cycle
+INV-5348,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2026-08-03,Scheduled bi-weekly warehouse cycle
+INV-5349,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2026-08-03,Scheduled bi-weekly warehouse cycle
+INV-5350,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2026-08-03,Scheduled bi-weekly warehouse cycle
+INV-5351,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2026-08-03,Scheduled bi-weekly warehouse cycle
+INV-5352,SKU-601,Botanical Hand Wash 300ml,48,44,66,2026-08-03,Scheduled bi-weekly warehouse cycle
+INV-5353,SKU-101,Organic Whole Milk 1L,192,176,32,2026-08-17,Scheduled bi-weekly warehouse cycle
+INV-5354,SKU-102,Artisan Sourdough Loaf,132,121,2,2026-08-17,Scheduled bi-weekly warehouse cycle
+INV-5355,SKU-103,Greek Yogurt 500g,108,99,77,2026-08-17,Scheduled bi-weekly warehouse cycle
+INV-5356,SKU-201,Hass Avocados (3 Pack),144,132,21,2026-08-17,Scheduled bi-weekly warehouse cycle
+INV-5357,SKU-202,Organic Baby Spinach 250g,120,110,64,2026-08-17,Scheduled bi-weekly warehouse cycle
+INV-5358,SKU-203,Honeycrisp Apples 1kg,108,99,117,2026-08-17,Scheduled bi-weekly warehouse cycle
+INV-5359,SKU-301,Cold Brew Coffee 330ml,156,143,25,2026-08-17,Scheduled bi-weekly warehouse cycle
+INV-5360,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2026-08-17,Scheduled bi-weekly warehouse cycle
+INV-5361,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2026-08-17,Scheduled bi-weekly warehouse cycle
+INV-5362,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2026-08-17,Scheduled bi-weekly warehouse cycle
+INV-5363,SKU-402,Aged Basmati Rice 2kg,72,66,96,2026-08-17,Scheduled bi-weekly warehouse cycle
+INV-5364,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2026-08-17,Scheduled bi-weekly warehouse cycle
+INV-5365,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2026-08-17,Scheduled bi-weekly warehouse cycle
+INV-5366,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2026-08-17,Scheduled bi-weekly warehouse cycle
+INV-5367,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2026-08-17,Scheduled bi-weekly warehouse cycle
+INV-5368,SKU-601,Botanical Hand Wash 300ml,48,44,66,2026-08-17,Scheduled bi-weekly warehouse cycle
+INV-5369,SKU-101,Organic Whole Milk 1L,192,176,32,2026-08-31,Scheduled bi-weekly warehouse cycle
+INV-5370,SKU-102,Artisan Sourdough Loaf,132,121,2,2026-08-31,Scheduled bi-weekly warehouse cycle
+INV-5371,SKU-103,Greek Yogurt 500g,108,99,77,2026-08-31,Scheduled bi-weekly warehouse cycle
+INV-5372,SKU-201,Hass Avocados (3 Pack),144,132,21,2026-08-31,Scheduled bi-weekly warehouse cycle
+INV-5373,SKU-202,Organic Baby Spinach 250g,120,110,64,2026-08-31,Scheduled bi-weekly warehouse cycle
+INV-5374,SKU-203,Honeycrisp Apples 1kg,108,99,117,2026-08-31,Scheduled bi-weekly warehouse cycle
+INV-5375,SKU-301,Cold Brew Coffee 330ml,156,143,25,2026-08-31,Scheduled bi-weekly warehouse cycle
+INV-5376,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2026-08-31,Scheduled bi-weekly warehouse cycle
+INV-5377,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2026-08-31,Scheduled bi-weekly warehouse cycle
+INV-5378,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2026-08-31,Scheduled bi-weekly warehouse cycle
+INV-5379,SKU-402,Aged Basmati Rice 2kg,72,66,96,2026-08-31,Scheduled bi-weekly warehouse cycle
+INV-5380,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2026-08-31,Scheduled bi-weekly warehouse cycle
+INV-5381,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2026-08-31,Scheduled bi-weekly warehouse cycle
+INV-5382,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2026-08-31,Scheduled bi-weekly warehouse cycle
+INV-5383,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2026-08-31,Scheduled bi-weekly warehouse cycle
+INV-5384,SKU-601,Botanical Hand Wash 300ml,48,44,66,2026-08-31,Scheduled bi-weekly warehouse cycle
+INV-5385,SKU-101,Organic Whole Milk 1L,192,176,32,2026-09-14,Scheduled bi-weekly warehouse cycle
+INV-5386,SKU-102,Artisan Sourdough Loaf,132,121,2,2026-09-14,Scheduled bi-weekly warehouse cycle
+INV-5387,SKU-103,Greek Yogurt 500g,108,99,77,2026-09-14,Scheduled bi-weekly warehouse cycle
+INV-5388,SKU-201,Hass Avocados (3 Pack),144,132,21,2026-09-14,Scheduled bi-weekly warehouse cycle
+INV-5389,SKU-202,Organic Baby Spinach 250g,120,110,64,2026-09-14,Scheduled bi-weekly warehouse cycle
+INV-5390,SKU-203,Honeycrisp Apples 1kg,108,99,117,2026-09-14,Scheduled bi-weekly warehouse cycle
+INV-5391,SKU-301,Cold Brew Coffee 330ml,156,143,25,2026-09-14,Scheduled bi-weekly warehouse cycle
+INV-5392,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2026-09-14,Scheduled bi-weekly warehouse cycle
+INV-5393,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2026-09-14,Scheduled bi-weekly warehouse cycle
+INV-5394,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2026-09-14,Scheduled bi-weekly warehouse cycle
+INV-5395,SKU-402,Aged Basmati Rice 2kg,72,66,96,2026-09-14,Scheduled bi-weekly warehouse cycle
+INV-5396,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2026-09-14,Scheduled bi-weekly warehouse cycle
+INV-5397,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2026-09-14,Scheduled bi-weekly warehouse cycle
+INV-5398,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2026-09-14,Scheduled bi-weekly warehouse cycle
+INV-5399,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2026-09-14,Scheduled bi-weekly warehouse cycle
+INV-5400,SKU-601,Botanical Hand Wash 300ml,48,44,66,2026-09-14,Scheduled bi-weekly warehouse cycle
+INV-5401,SKU-101,Organic Whole Milk 1L,192,176,32,2026-09-28,Scheduled bi-weekly warehouse cycle
+INV-5402,SKU-102,Artisan Sourdough Loaf,132,121,2,2026-09-28,Scheduled bi-weekly warehouse cycle
+INV-5403,SKU-103,Greek Yogurt 500g,108,99,77,2026-09-28,Scheduled bi-weekly warehouse cycle
+INV-5404,SKU-201,Hass Avocados (3 Pack),144,132,21,2026-09-28,Scheduled bi-weekly warehouse cycle
+INV-5405,SKU-202,Organic Baby Spinach 250g,120,110,64,2026-09-28,Scheduled bi-weekly warehouse cycle
+INV-5406,SKU-203,Honeycrisp Apples 1kg,108,99,117,2026-09-28,Scheduled bi-weekly warehouse cycle
+INV-5407,SKU-301,Cold Brew Coffee 330ml,156,143,25,2026-09-28,Scheduled bi-weekly warehouse cycle
+INV-5408,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2026-09-28,Scheduled bi-weekly warehouse cycle
+INV-5409,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2026-09-28,Scheduled bi-weekly warehouse cycle
+INV-5410,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2026-09-28,Scheduled bi-weekly warehouse cycle
+INV-5411,SKU-402,Aged Basmati Rice 2kg,72,66,96,2026-09-28,Scheduled bi-weekly warehouse cycle
+INV-5412,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2026-09-28,Scheduled bi-weekly warehouse cycle
+INV-5413,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2026-09-28,Scheduled bi-weekly warehouse cycle
+INV-5414,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2026-09-28,Scheduled bi-weekly warehouse cycle
+INV-5415,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2026-09-28,Scheduled bi-weekly warehouse cycle
+INV-5416,SKU-601,Botanical Hand Wash 300ml,48,44,66,2026-09-28,Scheduled bi-weekly warehouse cycle
+INV-5417,SKU-101,Organic Whole Milk 1L,192,176,32,2026-10-12,Scheduled bi-weekly warehouse cycle
+INV-5418,SKU-102,Artisan Sourdough Loaf,132,121,2,2026-10-12,Scheduled bi-weekly warehouse cycle
+INV-5419,SKU-103,Greek Yogurt 500g,108,99,77,2026-10-12,Scheduled bi-weekly warehouse cycle
+INV-5420,SKU-201,Hass Avocados (3 Pack),144,132,21,2026-10-12,Scheduled bi-weekly warehouse cycle
+INV-5421,SKU-202,Organic Baby Spinach 250g,120,110,64,2026-10-12,Scheduled bi-weekly warehouse cycle
+INV-5422,SKU-203,Honeycrisp Apples 1kg,108,99,117,2026-10-12,Scheduled bi-weekly warehouse cycle
+INV-5423,SKU-301,Cold Brew Coffee 330ml,156,143,25,2026-10-12,Scheduled bi-weekly warehouse cycle
+INV-5424,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2026-10-12,Scheduled bi-weekly warehouse cycle
+INV-5425,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2026-10-12,Scheduled bi-weekly warehouse cycle
+INV-5426,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2026-10-12,Scheduled bi-weekly warehouse cycle
+INV-5427,SKU-402,Aged Basmati Rice 2kg,72,66,96,2026-10-12,Scheduled bi-weekly warehouse cycle
+INV-5428,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2026-10-12,Scheduled bi-weekly warehouse cycle
+INV-5429,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2026-10-12,Scheduled bi-weekly warehouse cycle
+INV-5430,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2026-10-12,Scheduled bi-weekly warehouse cycle
+INV-5431,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2026-10-12,Scheduled bi-weekly warehouse cycle
+INV-5432,SKU-601,Botanical Hand Wash 300ml,48,44,66,2026-10-12,Scheduled bi-weekly warehouse cycle
+INV-5433,SKU-101,Organic Whole Milk 1L,192,176,32,2026-10-26,Scheduled bi-weekly warehouse cycle
+INV-5434,SKU-102,Artisan Sourdough Loaf,132,121,2,2026-10-26,Scheduled bi-weekly warehouse cycle
+INV-5435,SKU-103,Greek Yogurt 500g,108,99,77,2026-10-26,Scheduled bi-weekly warehouse cycle
+INV-5436,SKU-201,Hass Avocados (3 Pack),144,132,21,2026-10-26,Scheduled bi-weekly warehouse cycle
+INV-5437,SKU-202,Organic Baby Spinach 250g,120,110,64,2026-10-26,Scheduled bi-weekly warehouse cycle
+INV-5438,SKU-203,Honeycrisp Apples 1kg,108,99,117,2026-10-26,Scheduled bi-weekly warehouse cycle
+INV-5439,SKU-301,Cold Brew Coffee 330ml,156,143,25,2026-10-26,Scheduled bi-weekly warehouse cycle
+INV-5440,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2026-10-26,Scheduled bi-weekly warehouse cycle
+INV-5441,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2026-10-26,Scheduled bi-weekly warehouse cycle
+INV-5442,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2026-10-26,Scheduled bi-weekly warehouse cycle
+INV-5443,SKU-402,Aged Basmati Rice 2kg,72,66,96,2026-10-26,Scheduled bi-weekly warehouse cycle
+INV-5444,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2026-10-26,Scheduled bi-weekly warehouse cycle
+INV-5445,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2026-10-26,Scheduled bi-weekly warehouse cycle
+INV-5446,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2026-10-26,Scheduled bi-weekly warehouse cycle
+INV-5447,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2026-10-26,Scheduled bi-weekly warehouse cycle
+INV-5448,SKU-601,Botanical Hand Wash 300ml,48,44,66,2026-10-26,Scheduled bi-weekly warehouse cycle
+INV-5449,SKU-101,Organic Whole Milk 1L,192,176,32,2026-11-09,Scheduled bi-weekly warehouse cycle
+INV-5450,SKU-102,Artisan Sourdough Loaf,132,121,2,2026-11-09,Scheduled bi-weekly warehouse cycle
+INV-5451,SKU-103,Greek Yogurt 500g,108,99,77,2026-11-09,Scheduled bi-weekly warehouse cycle
+INV-5452,SKU-201,Hass Avocados (3 Pack),144,132,21,2026-11-09,Scheduled bi-weekly warehouse cycle
+INV-5453,SKU-202,Organic Baby Spinach 250g,120,110,64,2026-11-09,Scheduled bi-weekly warehouse cycle
+INV-5454,SKU-203,Honeycrisp Apples 1kg,108,99,117,2026-11-09,Scheduled bi-weekly warehouse cycle
+INV-5455,SKU-301,Cold Brew Coffee 330ml,156,143,25,2026-11-09,Scheduled bi-weekly warehouse cycle
+INV-5456,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2026-11-09,Scheduled bi-weekly warehouse cycle
+INV-5457,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2026-11-09,Scheduled bi-weekly warehouse cycle
+INV-5458,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2026-11-09,Scheduled bi-weekly warehouse cycle
+INV-5459,SKU-402,Aged Basmati Rice 2kg,72,66,96,2026-11-09,Scheduled bi-weekly warehouse cycle
+INV-5460,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2026-11-09,Scheduled bi-weekly warehouse cycle
+INV-5461,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2026-11-09,Scheduled bi-weekly warehouse cycle
+INV-5462,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2026-11-09,Scheduled bi-weekly warehouse cycle
+INV-5463,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2026-11-09,Scheduled bi-weekly warehouse cycle
+INV-5464,SKU-601,Botanical Hand Wash 300ml,48,44,66,2026-11-09,Scheduled bi-weekly warehouse cycle
+INV-5465,SKU-101,Organic Whole Milk 1L,192,176,32,2026-11-23,Scheduled bi-weekly warehouse cycle
+INV-5466,SKU-102,Artisan Sourdough Loaf,132,121,2,2026-11-23,Scheduled bi-weekly warehouse cycle
+INV-5467,SKU-103,Greek Yogurt 500g,108,99,77,2026-11-23,Scheduled bi-weekly warehouse cycle
+INV-5468,SKU-201,Hass Avocados (3 Pack),144,132,21,2026-11-23,Scheduled bi-weekly warehouse cycle
+INV-5469,SKU-202,Organic Baby Spinach 250g,120,110,64,2026-11-23,Scheduled bi-weekly warehouse cycle
+INV-5470,SKU-203,Honeycrisp Apples 1kg,108,99,117,2026-11-23,Scheduled bi-weekly warehouse cycle
+INV-5471,SKU-301,Cold Brew Coffee 330ml,156,143,25,2026-11-23,Scheduled bi-weekly warehouse cycle
+INV-5472,SKU-302,Sparkling Mineral Water 6-Pack,84,77,421,2026-11-23,Scheduled bi-weekly warehouse cycle
+INV-5473,SKU-303,Fresh Pressed Orange Juice 1L,96,88,50,2026-11-23,Scheduled bi-weekly warehouse cycle
+INV-5474,SKU-401,Extra Virgin Olive Oil 750ml,48,44,56,2026-11-23,Scheduled bi-weekly warehouse cycle
+INV-5475,SKU-402,Aged Basmati Rice 2kg,72,66,96,2026-11-23,Scheduled bi-weekly warehouse cycle
+INV-5476,SKU-403,Classic Tomato Soup Can 400g,48,44,311,2026-11-23,Scheduled bi-weekly warehouse cycle
+INV-5477,SKU-501,Roasted Sea Salt Almonds 200g,84,77,15,2026-11-23,Scheduled bi-weekly warehouse cycle
+INV-5478,SKU-502,70% Dark Chocolate Bar 100g,108,99,90,2026-11-23,Scheduled bi-weekly warehouse cycle
+INV-5479,SKU-503,Kettle Cooked Truffle Chips 150g,96,88,44,2026-11-23,Scheduled bi-weekly warehouse cycle
+INV-5480,SKU-601,Botanical Hand Wash 300ml,48,44,66,2026-11-23,Scheduled bi-weekly warehouse cycle

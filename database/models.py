@@ -1,424 +1,272 @@
+"""ORM models with strict business-level multi-tenant isolation."""
+
+from __future__ import annotations
 
 from datetime import datetime, timezone
 
 from sqlalchemy import (
     Boolean,
     Column,
+    Date,
     DateTime,
+    Float,
     ForeignKey,
     Integer,
     String,
     Text,
-    Float,
     UniqueConstraint,
 )
 from sqlalchemy.orm import relationship
 
-from backend.database import Base
+from database.connection import Base
+
+
+def _utc_now() -> datetime:
+    return datetime.now(timezone.utc)
 
 
 class User(Base):
+    """Registered business owner or authorized platform user."""
+
     __tablename__ = "users"
 
     id = Column(Integer, primary_key=True, index=True)
-
     full_name = Column(String(150), nullable=False)
+    email = Column(String(255), unique=True, index=True, nullable=False)
+    phone_number = Column(String(40), nullable=False)
+    password_hash = Column(String(255), nullable=False)
+    role = Column(String(30), nullable=False, default="owner")
+    is_active = Column(Boolean, nullable=False, default=True)
+    created_at = Column(DateTime(timezone=True), default=_utc_now, nullable=False)
 
-    email = Column(
-        String(255),
-        unique=True,
-        index=True,
-        nullable=False,
-    )
-
-    password_hash = Column(String(500), nullable=False)
-
-    role = Column(
-        String(30),
-        nullable=False,
-        default="owner",
-    )
-
-    is_active = Column(
-        Boolean,
-        nullable=False,
-        default=True,
-    )
-
-    created_at = Column(
-        DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
-        nullable=False,
-    )
-
-    # One owner can manage multiple businesses.
     businesses = relationship(
         "Business",
         back_populates="owner",
         cascade="all, delete-orphan",
     )
-    password_reset_otp = relationship(
-        "PasswordResetOTP",
-        back_populates="user",
-        cascade="all, delete-orphan",
-        uselist=False,
-    )
-
-
-class PasswordResetOTP(Base):
-    __tablename__ = "password_reset_otps"
-
-    user_id = Column(
-        Integer,
-        ForeignKey("users.id", ondelete="CASCADE"),
-        primary_key=True,
-    )
-    code_hash = Column(String(64), nullable=False)
-    created_at = Column(
-        DateTime(timezone=True),
-        nullable=False,
-    )
-    expires_at = Column(
-        DateTime(timezone=True),
-        nullable=False,
-    )
-    failed_attempts = Column(Integer, nullable=False, default=0)
-
-    user = relationship(
-        "User",
-        back_populates="password_reset_otp",
-    )
 
 
 class Business(Base):
+    """Tenant business entity owned by a user."""
+
     __tablename__ = "businesses"
 
     id = Column(Integer, primary_key=True, index=True)
-
-    # Business owner
     owner_id = Column(
         Integer,
-        ForeignKey("users.id"),
+        ForeignKey("users.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
+    business_name = Column(String(200), nullable=False)
+    category = Column(String(100), nullable=False, default="Retail")
+    location = Column(String(200), nullable=False, default="Unknown")
+    currency = Column(String(10), nullable=False, default="USD")
+    default_lead_time_days = Column(Integer, nullable=False, default=7)
+    created_at = Column(DateTime(timezone=True), default=_utc_now, nullable=False)
 
-    # Basic business information
-    business_name = Column(
-        String(200),
-        nullable=False,
+    owner = relationship("User", back_populates="businesses")
+    products = relationship(
+        "Product",
+        back_populates="business",
+        cascade="all, delete-orphan",
     )
-
-    industry = Column(
-        String(100),
-        nullable=False,
+    sales = relationship(
+        "Sale",
+        back_populates="business",
+        cascade="all, delete-orphan",
     )
-
-    business_type = Column(
-        String(50),
-        nullable=False,
+    inventory_movements = relationship(
+        "InventoryMovement",
+        back_populates="business",
+        cascade="all, delete-orphan",
     )
-
-    description = Column(Text, nullable=True)
-
-    # Business location
-    country = Column(String(100), nullable=False)
-    state = Column(String(100), nullable=True)
-    city = Column(String(100), nullable=True)
-
-    # Business configuration
-    currency = Column(
-        String(10),
-        nullable=False,
-        default="INR",
+    upload_histories = relationship(
+        "UploadHistory",
+        back_populates="business",
+        cascade="all, delete-orphan",
     )
-
-    timezone = Column(
-        String(100),
-        nullable=False,
-        default="Asia/Kolkata",
-    )
-
-    is_active = Column(
-        Boolean,
-        nullable=False,
-        default=True,
-    )
-
-    created_at = Column(
-        DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
-        nullable=False,
-    )
-
-    updated_at = Column(
-        DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
-        onupdate=lambda: datetime.now(timezone.utc),
-        nullable=False,
-    )
-
-    # Relationship to owner
-    owner = relationship(
-        "User",
-        back_populates="businesses",
+    model_runs = relationship(
+        "ModelEvaluationRun",
+        back_populates="business",
+        cascade="all, delete-orphan",
     )
 
 
-class Notification(Base):
-    __tablename__ = "notifications"
+class Product(Base):
+    """Product catalog and current inventory metadata scoped to a business."""
+
+    __tablename__ = "products"
+    __table_args__ = (
+        UniqueConstraint("business_id", "product_id", name="uq_products_biz_pid"),
+    )
 
     id = Column(Integer, primary_key=True, index=True)
-
-    # Notification belongs to an authenticated business owner.
-    user_id = Column(
-        Integer,
-        ForeignKey("users.id"),
-        nullable=False,
-        index=True,
-    )
-
-    # Notification may belong to a particular business.
     business_id = Column(
         Integer,
-        ForeignKey("businesses.id"),
-        nullable=True,
+        ForeignKey("businesses.id", ondelete="CASCADE"),
+        nullable=False,
         index=True,
     )
-
-    title = Column(
-        String(200),
-        nullable=False,
+    product_id = Column(String(64), nullable=False, index=True)
+    product_name = Column(String(200), nullable=False, index=True)
+    category = Column(String(100), nullable=False, index=True)
+    purchase_price = Column(Float, nullable=False, default=0.0)
+    selling_price = Column(Float, nullable=False, default=0.0)
+    current_stock = Column(Float, nullable=False, default=0.0)
+    minimum_stock = Column(Float, nullable=False, default=10.0)
+    maximum_stock = Column(Float, nullable=False, default=500.0)
+    supplier = Column(String(150), nullable=True)
+    lead_time = Column(Integer, nullable=False, default=7)
+    is_sample = Column(Boolean, nullable=False, default=False)
+    created_at = Column(DateTime(timezone=True), default=_utc_now, nullable=False)
+    updated_at = Column(
+        DateTime(timezone=True), default=_utc_now, onupdate=_utc_now, nullable=False
     )
 
-    message = Column(
-        Text,
-        nullable=False,
-    )
-
-    category = Column(
-        String(50),
-        nullable=False,
-        default="General",
-    )
-
-    severity = Column(
-        String(30),
-        nullable=False,
-        default="Information",
-    )
-
-    is_read = Column(
-        Boolean,
-        nullable=False,
-        default=False,
-        index=True,
-    )
-
-    created_at = Column(
-        DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
-        nullable=False,
-    )
+    business = relationship("Business", back_populates="products")
+    sales = relationship("Sale", back_populates="product_ref")
 
 
 class Sale(Base):
+    """Order / sales transaction record scoped to a business."""
+
     __tablename__ = "sales"
-
-    id = Column(Integer, primary_key=True, index=True)
-
-    # Every sales record belongs to a registered business.
-    business_id = Column(
-        Integer,
-        ForeignKey("businesses.id"),
-        nullable=False,
-        index=True,
-    )
-
-    store_id = Column(
-        String(100),
-        nullable=False,
-        index=True,
-    )
-
-    transaction_id = Column(
-        String(150),
-        nullable=False,
-        index=True,
-    )
-
-    date = Column(
-        DateTime(timezone=True),
-        nullable=False,
-        index=True,
-    )
-
-    product_id = Column(
-        String(100),
-        nullable=False,
-        index=True,
-    )
-
-    product_name = Column(
-        String(250),
-        nullable=False,
-    )
-
-    category = Column(
-        String(150),
-        nullable=False,
-    )
-
-    quantity = Column(
-        Float,
-        nullable=False,
-    )
-
-    unit_price = Column(
-        Float,
-        nullable=False,
-    )
-
-    discount = Column(
-        Float,
-        nullable=False,
-        default=0,
-    )
-
-    revenue = Column(
-        Float,
-        nullable=False,
-    )
-
-    created_at = Column(
-        DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
-        nullable=False,
-    )
-
-    # Prevent duplicate product lines within the same business transaction.
     __table_args__ = (
         UniqueConstraint(
             "business_id",
-            "store_id",
             "transaction_id",
             "product_id",
-            name="uq_sale_business_transaction_product",
+            name="uq_sales_biz_tx_pid",
         ),
     )
 
-
-class Inventory(Base):
-    __tablename__ = "inventory"
-
     id = Column(Integer, primary_key=True, index=True)
-
     business_id = Column(
         Integer,
-        ForeignKey("businesses.id"),
+        ForeignKey("businesses.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
-
-    product_id = Column(
-        String(100),
-        nullable=False,
-        index=True,
-    )
-
-    product_name = Column(
-        String(250),
+    transaction_id = Column(String(100), nullable=False, index=True)
+    order_date = Column(Date, nullable=False, index=True)
+    product_id = Column(String(64), nullable=False, index=True)
+    product_ref_id = Column(
+        Integer,
+        ForeignKey("products.id", ondelete="SET NULL"),
         nullable=True,
     )
-
-    current_stock = Column(
-        Float,
-        nullable=False,
-        default=0,
+    product_name = Column(String(200), nullable=False, index=True)
+    category = Column(String(100), nullable=False, index=True)
+    quantity = Column(Float, nullable=False)
+    unit_price = Column(Float, nullable=False)
+    cost_price = Column(Float, nullable=False, default=0.0)
+    discount = Column(Float, nullable=False, default=0.0)
+    total_amount = Column(Float, nullable=False)
+    profit = Column(Float, nullable=False, default=0.0)
+    payment_method = Column(String(60), nullable=False, default="Card")
+    upload_id = Column(
+        Integer,
+        ForeignKey("upload_histories.id", ondelete="SET NULL"),
+        nullable=True,
     )
+    is_sample = Column(Boolean, nullable=False, default=False)
+    created_at = Column(DateTime(timezone=True), default=_utc_now, nullable=False)
 
-    updated_at = Column(
-        DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
-        onupdate=lambda: datetime.now(timezone.utc),
-        nullable=False,
-    )
+    business = relationship("Business", back_populates="sales")
+    product_ref = relationship("Product", back_populates="sales")
 
+
+class InventoryMovement(Base):
+    """Stock movement ledger scoped to a business."""
+
+    __tablename__ = "inventory_movements"
     __table_args__ = (
         UniqueConstraint(
-            "business_id",
-            "product_id",
-            name="uq_inventory_business_product",
+            "business_id", "inventory_id", name="uq_inventory_biz_invid"
         ),
     )
 
+    id = Column(Integer, primary_key=True, index=True)
+    inventory_id = Column(String(64), nullable=False, index=True)
+    business_id = Column(
+        Integer,
+        ForeignKey("businesses.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    product_id = Column(String(64), nullable=False, index=True)
+    product_name = Column(String(200), nullable=False)
+    stock_in = Column(Float, nullable=False, default=0.0)
+    stock_out = Column(Float, nullable=False, default=0.0)
+    available_stock = Column(Float, nullable=False, default=0.0)
+    transaction_date = Column(Date, nullable=False, index=True)
+    notes = Column(String(255), nullable=True)
+    upload_id = Column(
+        Integer,
+        ForeignKey("upload_histories.id", ondelete="SET NULL"),
+        nullable=True,
+    )
+    is_sample = Column(Boolean, nullable=False, default=False)
+    created_at = Column(DateTime(timezone=True), default=_utc_now, nullable=False)
 
-class BusinessEvent(Base):
-    __tablename__ = "business_events"
+    business = relationship("Business", back_populates="inventory_movements")
+
+
+class UploadHistory(Base):
+    """Audit trail of CSV/Excel/API/DB data imports per business."""
+
+    __tablename__ = "upload_histories"
 
     id = Column(Integer, primary_key=True, index=True)
     business_id = Column(
         Integer,
-        ForeignKey("businesses.id"),
+        ForeignKey("businesses.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
-    title = Column(String(200), nullable=False)
-    event_type = Column(String(50), nullable=False, default="General")
-    start_date = Column(DateTime(timezone=True), nullable=False)
-    end_date = Column(DateTime(timezone=True), nullable=False)
-    expected_impact = Column(Float, nullable=False, default=0)
-    description = Column(Text, nullable=True)
-    created_at = Column(
-        DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
-        nullable=False,
+    uploaded_by = Column(
+        Integer,
+        ForeignKey("users.id", ondelete="SET NULL"),
+        nullable=True,
     )
+    file_name = Column(String(255), nullable=False)
+    file_type = Column(String(30), nullable=False)
+    dataset_type = Column(String(30), nullable=False, default="sales")
+    status = Column(String(30), nullable=False)
+    total_rows = Column(Integer, nullable=False, default=0)
+    inserted_rows = Column(Integer, nullable=False, default=0)
+    duplicate_rows = Column(Integer, nullable=False, default=0)
+    error_rows = Column(Integer, nullable=False, default=0)
+    error_report = Column(Text, nullable=True)
+    column_mapping = Column(Text, nullable=True)
+    created_at = Column(DateTime(timezone=True), default=_utc_now, nullable=False)
+
+    business = relationship("Business", back_populates="upload_histories")
 
 
-class SupplierOrder(Base):
-    __tablename__ = "supplier_orders"
+class ModelEvaluationRun(Base):
+    """Persisted forecasting model training and evaluation summary per business."""
+
+    __tablename__ = "model_evaluation_runs"
 
     id = Column(Integer, primary_key=True, index=True)
     business_id = Column(
         Integer,
-        ForeignKey("businesses.id"),
+        ForeignKey("businesses.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
-    product_id = Column(String(100), nullable=False, index=True)
-    quantity = Column(Float, nullable=False)
-    order_date = Column(DateTime(timezone=True), nullable=False)
-    expected_arrival = Column(DateTime(timezone=True), nullable=False)
-    status = Column(String(30), nullable=False, default="Ordered")
-    created_at = Column(
-        DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
-        nullable=False,
-    )
+    model_name = Column(String(100), nullable=False)
+    all_models_metrics = Column(Text, nullable=False)
+    mae = Column(Float, nullable=False)
+    rmse = Column(Float, nullable=False)
+    wape = Column(Float, nullable=False)
+    r2 = Column(Float, nullable=False)
+    training_rows = Column(Integer, nullable=False, default=0)
+    validation_rows = Column(Integer, nullable=False, default=0)
+    test_rows = Column(Integer, nullable=False, default=0)
+    artifact_path = Column(String(500), nullable=False)
+    trained_at = Column(DateTime(timezone=True), default=_utc_now, nullable=False)
 
-
-class NotificationSettings(Base):
-    __tablename__ = "notification_settings"
-
-    id = Column(Integer, primary_key=True, index=True)
-    business_id = Column(
-        Integer,
-        ForeignKey("businesses.id"),
-        nullable=False,
-        unique=True,
-        index=True,
-    )
-    email_enabled = Column(Boolean, nullable=False, default=True)
-    notification_email = Column(String(255), nullable=True)
-    sms_enabled = Column(Boolean, nullable=False, default=False)
-    sms_recipient_phone = Column(String(50), nullable=True)
-    whatsapp_enabled = Column(Boolean, nullable=False, default=False)
-    whatsapp_recipient_phone = Column(String(50), nullable=True)
-    low_stock_threshold = Column(Float, nullable=False, default=10)
-    updated_at = Column(
-        DateTime(timezone=True),
-        default=lambda: datetime.now(timezone.utc),
-        onupdate=lambda: datetime.now(timezone.utc),
-        nullable=False,
-    )
+    business = relationship("Business", back_populates="model_runs")

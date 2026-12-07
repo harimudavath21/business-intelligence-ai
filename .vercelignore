@@ -13,3 +13,5 @@ notebooks/
 data/raw/
 data/processed/
 database/*.db
+logs/
+ml/models/artifacts/*.joblib

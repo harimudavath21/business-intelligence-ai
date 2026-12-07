@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: bi-ai-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile.api
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: APP_NAME
+        value: business-intelligence-ai prediction platform
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bi-ai-postgres
+          property: connectionString
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        value: "*"
+
+  - type: web
+    name: bi-ai-dashboard
+    runtime: docker
+    dockerfilePath: ./Dockerfile.streamlit
+    plan: starter
+    envVars:
+      - key: APP_NAME
+        value: business-intelligence-ai prediction platform
+      - key: API_BASE_URL
+        fromService:
+          type: web
+          name: bi-ai-api
+          property: hostport
+        # Note: after first deploy, set API_BASE_URL to https://<your-api-service>.onrender.com
+
+databases:
+  - name: bi-ai-postgres
+    plan: starter
+    databaseName: business_intelligence_ai
+    user: bi_admin

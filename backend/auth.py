@@ -1,121 +1,67 @@
+"""Authentication utilities: bcrypt password hashing and JWT token handling."""
 
-import os
-import base64
-import hashlib
-import hmac
-import secrets
+from __future__ import annotations
+
 from datetime import datetime, timedelta, timezone
+from typing import Any
 
+import bcrypt
 import jwt
-from dotenv import load_dotenv
-from pathlib import Path
 
-ROOT_DIR = Path(__file__).resolve().parents[1]
-load_dotenv(ROOT_DIR / ".env")
-
-JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY")
-
-if not JWT_SECRET_KEY:
-    raise RuntimeError(
-        "JWT_SECRET_KEY is missing. Add it to your project .env file."
-    )
-
-JWT_ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES = 60
-PASSWORD_RESET_OTP_LENGTH = 6
+from config.settings import get_settings
 
 
-def generate_password_reset_otp() -> str:
-    """Generate a zero-padded, cryptographically secure one-time code."""
-    return f"{secrets.randbelow(10 ** PASSWORD_RESET_OTP_LENGTH):0{PASSWORD_RESET_OTP_LENGTH}d}"
+def hash_password(plain_password: str) -> str:
+    """Hash a plaintext password using bcrypt."""
+    salt = bcrypt.gensalt(rounds=12)
+    hashed = bcrypt.hashpw(plain_password.encode("utf-8"), salt)
+    return hashed.decode("utf-8")
 
 
-def hash_password_reset_otp(user_id: int, otp: str) -> str:
-    """Key the stored OTP digest so a database leak cannot reveal active codes."""
-    message = f"password-reset:{user_id}:{otp}".encode("utf-8")
-    return hmac.new(
-        JWT_SECRET_KEY.encode("utf-8"),
-        message,
-        hashlib.sha256,
-    ).hexdigest()
-
-
-def hash_password(password: str) -> str:
-    """Hash a password using Python's built-in scrypt algorithm."""
-
-    salt = os.urandom(16)
-
-    password_hash = hashlib.scrypt(
-        password.encode("utf-8"),
-        salt=salt,
-        n=2**14,
-        r=8,
-        p=1,
-        dklen=64,
-    )
-
-    salt_text = base64.b64encode(salt).decode("utf-8")
-    hash_text = base64.b64encode(password_hash).decode("utf-8")
-
-    return f"scrypt${salt_text}${hash_text}"
-
-
-def verify_password(password: str, stored_hash: str) -> bool:
-    """Verify a password against its stored scrypt hash."""
-
+def verify_password(plain_password: str, password_hash: str) -> bool:
+    """Verify a plaintext password against a stored bcrypt hash."""
+    if not plain_password or not password_hash:
+        return False
     try:
-        algorithm, salt_text, hash_text = stored_hash.split("$")
-
-        if algorithm != "scrypt":
-            return False
-
-        salt = base64.b64decode(salt_text)
-        expected_hash = base64.b64decode(hash_text)
-
-        actual_hash = hashlib.scrypt(
-            password.encode("utf-8"),
-            salt=salt,
-            n=2**14,
-            r=8,
-            p=1,
-            dklen=64,
+        return bcrypt.checkpw(
+            plain_password.encode("utf-8"),
+            password_hash.encode("utf-8"),
         )
-
-        return hmac.compare_digest(actual_hash, expected_hash)
-
-    except (ValueError, TypeError):
+    except ValueError:
         return False
 
 
-def create_access_token(user_id: int, role: str) -> str:
+def create_access_token(
+    subject: str | int,
+    extra_claims: dict[str, Any] | None = None,
+    expires_minutes: int | None = None,
+) -> str:
     """Create a signed JWT access token."""
-
+    settings = get_settings()
+    expire_delta = timedelta(
+        minutes=expires_minutes or settings.ACCESS_TOKEN_EXPIRE_MINUTES
+    )
     now = datetime.now(timezone.utc)
-
-    payload = {
-        "sub": str(user_id),
-        "role": role,
-        "iat": now,
-        "exp": now + timedelta(
-            minutes=ACCESS_TOKEN_EXPIRE_MINUTES
-        ),
+    payload: dict[str, Any] = {
+        "sub": str(subject),
+        "iat": int(now.timestamp()),
+        "exp": int((now + expire_delta).timestamp()),
     }
+    if extra_claims:
+        payload.update(extra_claims)
 
     return jwt.encode(
         payload,
-        JWT_SECRET_KEY,
-        algorithm=JWT_ALGORITHM,
+        settings.JWT_SECRET_KEY,
+        algorithm=settings.JWT_ALGORITHM,
     )
 
 
-def decode_access_token(token: str):
-    """Verify and decode a JWT token."""
-
-    try:
-        return jwt.decode(
-            token,
-            JWT_SECRET_KEY,
-            algorithms=[JWT_ALGORITHM],
-        )
-    except jwt.InvalidTokenError:
-        return None
+def decode_access_token(token: str) -> dict[str, Any]:
+    """Decode and verify a JWT access token."""
+    settings = get_settings()
+    return jwt.decode(
+        token,
+        settings.JWT_SECRET_KEY,
+        algorithms=[settings.JWT_ALGORITHM],
+    )

@@ -1,39 +1,14 @@
+"""ML training entrypoint."""
 
-from xgboost import XGBRegressor
+from __future__ import annotations
 
-from ml.feature_engineering import (
-    create_features,
-    FEATURE_COLUMNS
-)
+import pandas as pd
+
+from ml.models.sales_forecaster import train_and_evaluate_sales_models
+from ml.preprocessing.cleaner import prepare_daily_sales_series
 
 
-def train_sales_model(daily_data):
-
-    if len(daily_data) < 60:
-        return None, "Insufficient data for XGBoost"
-
-    featured_data = create_features(daily_data)
-
-    training_data = featured_data.dropna(
-        subset=FEATURE_COLUMNS + ["revenue"]
-    )
-
-    if len(training_data) < 30:
-        return None, "Insufficient training records"
-
-    X = training_data[FEATURE_COLUMNS]
-    y = training_data["revenue"]
-
-    model = XGBRegressor(
-        n_estimators=300,
-        max_depth=4,
-        learning_rate=0.03,
-        subsample=0.8,
-        colsample_bytree=0.8,
-        objective="reg:squarederror",
-        random_state=42
-    )
-
-    model.fit(X, y)
-
-    return model, "XGBoost"
+def run_training(sales_df: pd.DataFrame, business_id: int) -> dict:
+    """Preprocess historical sales and train/save the best forecasting model."""
+    daily_df = prepare_daily_sales_series(sales_df)
+    return train_and_evaluate_sales_models(daily_df, business_id=business_id, save_artifact=True)

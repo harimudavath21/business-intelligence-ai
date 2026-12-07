@@ -1,230 +1,143 @@
+"""Sales CRUD and granular analytics routes."""
 
-from datetime import datetime, timezone
+from __future__ import annotations
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
-from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy.orm import Session, load_only
+from datetime import date
+from uuid import uuid4
 
-from backend.database import get_db
-from backend.dependencies import get_current_user
-from database.models import User, Business, Sale
+from fastapi import APIRouter, Depends, Query, status
+from sqlalchemy.orm import Session
 
+from backend.dependencies import get_verified_business
+from backend.schemas.sales import SaleCreate, SaleOut
+from backend.services.analytics_service import compute_sales_analytics
+from database.connection import get_db
+from database.models import Business, InventoryMovement, Product, Sale
 
-router = APIRouter(
-    prefix="/sales",
-    tags=["Sales Management"],
-)
-
-
-# ==========================================
-# REQUEST SCHEMA
-# ==========================================
-
-class SaleCreateRequest(BaseModel):
-    model_config = ConfigDict(extra="ignore")
-
-    store_id: str = Field(min_length=1, max_length=100)
-    transaction_id: str = Field(min_length=1, max_length=150)
-    date: datetime
-
-    product_id: str = Field(min_length=1, max_length=100)
-    product_name: str = Field(min_length=1, max_length=250)
-    category: str = Field(min_length=1, max_length=150)
-
-    quantity: float = Field(gt=0)
-    unit_price: float = Field(ge=0)
-    discount: float = Field(ge=0)
-    revenue: float = Field(ge=0)
+router = APIRouter(prefix="/sales", tags=["Sales"])
 
 
-class SaleResponse(BaseModel):
-    id: int
-    business_id: int
-    store_id: str
-    transaction_id: str
-    date: datetime
-    product_id: str
-    product_name: str
-    category: str
-    quantity: float
-    unit_price: float
-    discount: float
-    revenue: float
-    created_at: datetime
-
-    model_config = ConfigDict(from_attributes=True)
-
-
-# ==========================================
-# VERIFY BUSINESS OWNERSHIP
-# ==========================================
-
-def get_owned_business(
-    business_id: int,
-    current_user: User,
-    db: Session,
-):
-    business = db.query(Business).filter(
-        Business.id == business_id,
-        Business.owner_id == current_user.id,
-    ).first()
-
-    if not business:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Business not found or access denied.",
-        )
-
-    return business
-
-
-# ==========================================
-# 1. BULK UPLOAD SALES
-# ==========================================
-
-@router.post("/upload", status_code=status.HTTP_200_OK)
-def upload_sales(
-    business_id: int = Query(..., gt=0),
-    records: list[SaleCreateRequest] = ...,
-    current_user: User = Depends(get_current_user),
+@router.get("", response_model=list[SaleOut])
+def list_sales(
+    start_date: date | None = Query(default=None),
+    end_date: date | None = Query(default=None),
+    category: str | None = Query(default=None),
+    limit: int = Query(default=250, ge=1, le=5000),
+    business: Business = Depends(get_verified_business),
     db: Session = Depends(get_db),
 ):
-    if current_user.role != "owner":
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Only business owners can upload sales.",
+    """List sales transactions strictly scoped to the verified business."""
+    query = db.query(Sale).filter(Sale.business_id == business.id)
+    if start_date:
+        query = query.filter(Sale.order_date >= start_date)
+    if end_date:
+        query = query.filter(Sale.order_date <= end_date)
+    if category and category.lower() != "all":
+        query = query.filter(Sale.category == category)
+    return (
+        query.order_by(Sale.order_date.desc(), Sale.id.desc())
+        .limit(limit)
+        .all()
+    )
+
+
+@router.post("", response_model=SaleOut, status_code=status.HTTP_201_CREATED)
+def create_sale(
+    payload: SaleCreate,
+    business: Business = Depends(get_verified_business),
+    db: Session = Depends(get_db),
+):
+    """Record a new sale transaction and deduct product stock if SKU exists."""
+    prod = (
+        db.query(Product)
+        .filter(
+            Product.business_id == business.id,
+            Product.product_id == payload.product_id.strip(),
         )
+        .first()
+    )
 
-    get_owned_business(business_id, current_user, db)
+    cost_price = (
+        payload.cost_price
+        if payload.cost_price is not None
+        else (prod.purchase_price if prod else round(payload.unit_price * 0.6, 2))
+    )
+    total_amount = round(
+        max(0.0, payload.quantity * payload.unit_price - payload.discount), 2
+    )
+    profit = round(total_amount - (cost_price * payload.quantity), 2)
+    tx_id = (
+        payload.transaction_id.strip()
+        if payload.transaction_id
+        else f"TXN-{payload.order_date.strftime('%Y%m%d')}-{uuid4().hex[:6].upper()}"
+    )
 
-    if not records:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="No sales records provided.",
+    if prod is None:
+        prod = Product(
+            business_id=business.id,
+            product_id=payload.product_id.strip(),
+            product_name=payload.product_name.strip(),
+            category=payload.category.strip(),
+            purchase_price=cost_price,
+            selling_price=payload.unit_price,
+            current_stock=0.0,
+            minimum_stock=10.0,
+            lead_time=business.default_lead_time_days,
         )
-
-    try:
-        # Load existing unique keys for this business once.
-        existing_rows = db.query(
-            Sale.store_id,
-            Sale.transaction_id,
-            Sale.product_id,
-        ).filter(
-            Sale.business_id == business_id
-        ).all()
-
-        existing_keys = {
-            (row.store_id, row.transaction_id, row.product_id)
-            for row in existing_rows
-        }
-
-        seen_keys = set()
-        new_records = []
-        duplicate_count = 0
-
-        for record in records:
-            store_id = record.store_id.strip()
-            transaction_id = record.transaction_id.strip()
-            product_id = record.product_id.strip()
-
-            unique_key = (
-                store_id,
-                transaction_id,
-                product_id,
+        db.add(prod)
+        db.flush()
+    else:
+        new_stock = max(0.0, prod.current_stock - payload.quantity)
+        prod.current_stock = new_stock
+        db.add(
+            InventoryMovement(
+                inventory_id=f"INV-{uuid4().hex[:8].upper()}",
+                business_id=business.id,
+                product_id=prod.product_id,
+                product_name=prod.product_name,
+                stock_in=0.0,
+                stock_out=payload.quantity,
+                available_stock=new_stock,
+                transaction_date=payload.order_date,
+                notes=f"Sale {tx_id}",
             )
+        )
 
-            # Skip duplicates in the database or current upload.
-            if unique_key in existing_keys or unique_key in seen_keys:
-                duplicate_count += 1
-                continue
-
-            seen_keys.add(unique_key)
-
-            new_records.append({
-                "business_id": business_id,
-                "store_id": store_id,
-                "transaction_id": transaction_id,
-                "date": record.date,
-                "product_id": product_id,
-                "product_name": record.product_name.strip(),
-                "category": record.category.strip(),
-                "quantity": record.quantity,
-                "unit_price": record.unit_price,
-                "discount": record.discount,
-                "revenue": record.revenue,
-                "created_at": datetime.now(timezone.utc),
-            })
-
-        # Insert all new rows in bulk.
-        if new_records:
-            db.bulk_insert_mappings(Sale, new_records)
-
-        db.commit()
-
-        return {
-            "message": "Sales upload processed successfully.",
-            "business_id": business_id,
-            "total_received": len(records),
-            "inserted_records": len(new_records),
-            "duplicate_records_skipped": duplicate_count,
-        }
-
-    except Exception:
-        db.rollback()
-        raise
+    sale = Sale(
+        business_id=business.id,
+        transaction_id=tx_id,
+        order_date=payload.order_date,
+        product_id=payload.product_id.strip(),
+        product_ref_id=prod.id,
+        product_name=payload.product_name.strip(),
+        category=payload.category.strip(),
+        quantity=payload.quantity,
+        unit_price=payload.unit_price,
+        cost_price=cost_price,
+        discount=payload.discount,
+        total_amount=total_amount,
+        profit=profit,
+        payment_method=payload.payment_method.strip(),
+    )
+    db.add(sale)
+    db.commit()
+    db.refresh(sale)
+    return sale
 
 
-# ==========================================
-# 2. GET SALES RECORDS
-# ==========================================
-
-@router.get("", response_model=list[SaleResponse])
-def get_sales(
-    business_id: int = Query(..., gt=0),
-    limit: int = Query(100, ge=1, le=1000),
-    offset: int = Query(0, ge=0),
-    current_user: User = Depends(get_current_user),
+@router.get("/analytics")
+def sales_analytics(
+    start_date: date | None = Query(default=None),
+    end_date: date | None = Query(default=None),
+    category: str | None = Query(default=None),
+    business: Business = Depends(get_verified_business),
     db: Session = Depends(get_db),
 ):
-    get_owned_business(business_id, current_user, db)
-
-    return db.query(Sale).filter(
-        Sale.business_id == business_id
-    ).order_by(
-        Sale.date.desc(),
-        Sale.id.desc(),
-    ).offset(
-        offset
-    ).limit(
-        limit
-    ).all()
-
-
-# ==========================================
-# 3. GET SALES SUMMARY
-# ==========================================
-
-@router.get("/summary")
-def get_sales_summary(
-    business_id: int = Query(..., gt=0),
-    current_user: User = Depends(get_current_user),
-    db: Session = Depends(get_db),
-):
-    get_owned_business(business_id, current_user, db)
-
-    from sqlalchemy import func
-
-    summary = db.query(
-        func.count(Sale.id).label("total_records"),
-        func.coalesce(func.sum(Sale.quantity), 0).label("total_quantity"),
-        func.coalesce(func.sum(Sale.revenue), 0).label("total_revenue"),
-    ).filter(
-        Sale.business_id == business_id
-    ).first()
-
-    return {
-        "business_id": business_id,
-        "total_records": summary.total_records,
-        "total_quantity": float(summary.total_quantity),
-        "total_revenue": float(summary.total_revenue),
-    }
+    """Return daily, weekly, monthly, yearly, growth, AOV, profit, and segment analytics."""
+    return compute_sales_analytics(
+        db=db,
+        business=business,
+        start_date=start_date,
+        end_date=end_date,
+        category=category,
+    )

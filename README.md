@@ -1,170 +1,144 @@
-# Business Intelligence AI
+# business-intelligence-ai prediction platform
 
-A multi-page Streamlit business intelligence application with FastAPI authentication,
-SQLAlchemy persistence, sales analytics, forecasting, inventory intelligence,
-product insights, and notification management.
+A full-stack, multi-tenant Business Intelligence, Inventory Optimization, and Machine Learning Forecasting platform built with **FastAPI**, **PostgreSQL / SQLite**, **SQLAlchemy**, **Scikit-learn**, **XGBoost**, **Plotly**, and **Streamlit**.
 
-## Features
+Designed for small retail shops, supermarkets, grocery stores, e-commerce sellers, and quick-commerce dark stores (similar to Blinkit, Zepto, and Swiggy Instamart).
 
-- User registration, login, password recovery, logout, and account deletion
-- Multiple businesses per owner
-- CSV and Excel sales uploads
-- Persistent, business-scoped sales and inventory records
-- Sales analytics and sales forecasting
-- Product-level demand forecasting
-- Inventory replenishment analysis
-- Rule-based smart business alerts
-- Read/unread notification center
+---
 
-## Setup
+## Architecture Overview
 
-Copy the environment template:
+```text
+business-intelligence-ai/
+├── app/                         # Streamlit Multi-Page SaaS Frontend (native components + Plotly)
+│   ├── main.py                  # Authenticated st.navigation entrypoint
+│   ├── config.py                # UI constants, palettes, and API base URL
+│   ├── api_client.py            # FastAPI REST client with JWT header injection
+│   ├── components/              # Auth UI, sidebar switcher, KPI cards, Plotly charts, empty states
+│   └── pages/                   # 9 functional BI, AI forecasting, inventory, data & export pages
+├── backend/                     # FastAPI REST API & Multi-Tenant Business Logic
+│   ├── main.py                  # FastAPI app, CORS, request logging, health probes
+│   ├── auth.py                  # Bcrypt password hashing & JWT token utilities
+│   ├── dependencies.py          # Auth & strict business_id tenant isolation guards
+│   ├── models/                  # ORM model exports
+│   ├── schemas/                 # Pydantic v2 request/response validation schemas
+│   ├── services/                # Analytics, inventory, forecasting, ingestion, report exporters
+│   └── routes/                  # /auth, /businesses, /dashboard, /sales, /products, /inventory, /forecast, /data, /reports
+├── ml/                          # Machine Learning & Insights Pipeline
+│   ├── preprocessing/           # Contiguous daily sales & product demand series preparation
+│   ├── feature_engineering/     # Strictly causal calendar, lag, rolling, and seasonal features
+│   ├── evaluation/              # Chronological train/val/test split & MAE, RMSE, WAPE, R² metrics
+│   ├── models/                  # Sales forecaster (Linear, RF, GB, XGBoost), demand forecaster, Joblib artifacts
+│   ├── insights.py              # Data-backed AI Business Insights generator
+│   ├── train.py                 # Model benchmarking & artifact persistence entrypoint
+│   └── predict.py               # Forecasting entrypoint
+├── ingestion/                   # CSV, Excel (.xlsx), REST API, and SQL DB Ingestion
+│   ├── csv_upload.py
+│   ├── excel_upload.py
+│   ├── column_mapper.py         # Auto-suggestion + custom schema column mapping
+│   ├── validation.py            # Row-level type coercion, error reporting, duplicate detection
+│   ├── api_ingestion.py         # External POS/webhook JSON normalizer
+│   └── db_connector.py          # External SQL table connector
+├── database/                    # SQLAlchemy ORM, Connection, Initialization & SQL Migrations
+│   ├── connection.py
+│   ├── models.py
+│   ├── init_db.py
+│   └── migrations/001_initial_schema.sql
+├── data/sample/                 # 14-month grocery/retail demonstration CSVs & generator
+├── config/                      # Pydantic settings & secret-redacting logging configuration
+├── notebooks/                   # Exploratory analysis & forecasting benchmark notebook
+└── tests/                       # Pytest API, ML, ingestion, tenant isolation, and AppTest UI suite
+```
+
+---
+
+## Key Features Implemented
+
+- **Multi-Tenant Authentication & Isolation**: Business owner registration (full name, business name, email, phone, password confirmation, business category, location, currency), bcrypt password hashing, JWT bearer auth, multi-business support per owner, and strict `business_id` isolation on every endpoint.
+- **Executive Dashboard**: 8 live KPIs (Revenue, Orders, Profit, AOV, Products, Units Sold, Inventory Value, Gross Margin), period-over-period growth summary, daily/monthly revenue trends, category & weekday breakdowns, top/low products, recent transactions, live sale entry, inventory alerts, and data-backed AI Business Insights.
+- **Sales Analytics**: Daily, weekly, monthly, and yearly aggregations, revenue growth rates, AOV, profit margins, payment method mix, and CSV/Excel exports.
+- **AI Sales Forecasting & Evaluation**: Chronological train/validation/test benchmarking across **Linear Regression (Ridge)**, **Random Forest**, **Gradient Boosting**, and **XGBoost** with MAE, RMSE, WAPE, and R², Joblib model persistence per business, 7/30/60/90-day revenue forecasts with 80% prediction intervals, weekday comparison, and data-driven peak/low day identification.
+- **Product Insights & Catalog CRUD**: Best/worst selling SKUs, highest revenue/profit products, category performance matrix, monthly SKU trends, and full product CRUD.
+- **Inventory Intelligence**: Real-time stock valuation, inventory turnover, sales velocity, estimated days until stockout, dynamic reorder points using configurable lead times, stock movement ledger, and Out-of-Stock / Critical / Low Stock / Overstocked alerts.
+- **Product & Category Demand Forecasting**: 7-day and 30-day SKU & category unit demand predictions with rising/declining momentum indicators.
+- **Data Management & Column Mapping**: CSV and Excel (`.xlsx`) preview, worksheet selection, interactive column mapping, row-level validation without silently dropping bad rows, duplicate detection, upload history audit log, REST API JSON ingestion, and 1-click 14-month demo dataset loading/clearing.
+- **Reports & Exports**: Date-filtered CSV and Excel exports for Sales, Products, Inventory, Forecasts, and a multi-sheet Executive Summary Workbook.
+
+---
+
+## Local Setup & Execution (Windows PowerShell)
+
+### 1. Create and Activate Virtual Environment
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+### 2. Install Dependencies
+
+```powershell
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+### 3. Configure Environment Variables
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Set `JWT_SECRET_KEY`, `COOKIE_PASSWORD`, and optional administrator credentials in
-`.env`. Generate a Fernet cookie key with:
+Edit `.env` to set a strong `JWT_SECRET_KEY` (and set `DATABASE_URL` to your PostgreSQL connection string for PostgreSQL, or leave the SQLite default for local development):
 
 ```powershell
-python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+python -c "import secrets; print(secrets.token_urlsafe(48))"
 ```
 
-Install dependencies:
+### 4. Initialize Database & Sample Data
 
 ```powershell
-python -m pip install -r requirements.txt
+python -m database.init_db
+python data/sample/generate_sample_data.py
 ```
 
-## Run
-
-Start FastAPI:
+### 5. Start the FastAPI Backend (Terminal 1)
 
 ```powershell
-python -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-Start Streamlit in a second terminal:
+- API Base URL: `http://127.0.0.1:8000`
+- Swagger API Docs: `http://127.0.0.1:8000/docs`
+
+### 6. Start the Streamlit Frontend (Terminal 2)
 
 ```powershell
-python -m streamlit run app/main.py
+.\.venv\Scripts\python.exe -m streamlit run app/main.py --server.port 8501
 ```
 
-Open `http://localhost:8501`.
+- Dashboard URL: `http://localhost:8501`
 
-## Vercel deployment (experimental container services)
+---
 
-This repository configures the Streamlit UI and FastAPI backend as separate Vercel
-Container Runtime services in `vercel.json`. Vercel documents this runtime and
-multi-service routing as beta. Validate Streamlit WebSocket sessions after every
-deployment; if the UI disconnects or reruns continuously, host Streamlit on a
-WebSocket-capable container platform and keep the API on Vercel.
+## Running Automated Tests
 
-Vercel cannot persist the SQLite file. Configure an existing PostgreSQL
-`DATABASE_URL` in the Vercel project before production use.
+```powershell
+.\.venv\Scripts\python.exe -m pytest -v
+```
 
-Required Vercel environment variables:
+---
 
-- `DATABASE_URL` — PostgreSQL connection URL
-- `JWT_SECRET_KEY` — unique random signing key
-- `COOKIE_PASSWORD` — Fernet key generated by the command in Setup
-- `API_BASE_URL` — `https://<deployment-domain>/api`
+## Deployment Guide
 
-Add these in Vercel Project Settings → Environment Variables, not in source.
-Password recovery requires SMTP credentials (`SMTP_HOST`, `SMTP_PORT`,
-`SMTP_USERNAME`, `SMTP_PASSWORD`, and `SMTP_FROM`) so the API can email users a
-cryptographically random six-digit OTP. The code expires after five minutes and
-is valid for one use. Configure these in Vercel Project Settings → Environment
-Variables before deploying. Twilio or Meta WhatsApp credentials are optional;
-business owners enter their own notification recipients in the app.
-
-Deployment steps:
-
-1. Import this project into Vercel, or install Node.js and Vercel CLI, then run
-   `vercel login` and `vercel`.
-2. Select the Vercel Container Runtime when prompted if the project preset is
-   requested. Container Runtime and Services are currently beta.
-3. Configure the required environment variables and redeploy.
-4. Open `/api/health` and `/api/ready`; then test login, page navigation, uploads,
-   and notification settings.
-
-The local Vercel CLI, Node.js, Docker, and Vercel account credentials are not
-included in this workspace. Production deployment requires the owner to connect
-the Vercel account and provide the PostgreSQL URL securely in project settings.
-
-## Docker
+### Docker Compose (PostgreSQL + FastAPI + Streamlit)
 
 ```powershell
 docker compose up --build
 ```
 
-The API is available on port `8000` and Streamlit on port `8501`. Replace SQLite
-with a managed PostgreSQL `DATABASE_URL` for production, configure HTTPS at the
-host or reverse proxy, and add provider credentials for external notifications.
+### Production Configuration Notes
 
-## Google Cloud deployment
-
-Requirements:
-
-- Google Cloud project with billing enabled
-- `gcloud` CLI authenticated
-- Secrets in Google Secret Manager:
-  - `JWT_SECRET_KEY`
-  - `COOKIE_PASSWORD`
-  - `POSTGRES_PASSWORD`
-  - optional provider secrets: `SMTP_PASSWORD`, `SMS_API_KEY`, `WHATSAPP_API_TOKEN`
-
-Configure Cloud Run and container images:
-
-```powershell
-.\scripts\setup_gcp.ps1 `
-  -ProjectId "YOUR_PROJECT_ID" `
-  -Region "us-central1" `
-  -CloudSqlConnectionName "YOUR_PROJECT_ID:us-central1:YOUR_INSTANCE" `
-  -PostgresDb "business_intelligence" `
-  -PostgresUser "business_intelligence"
-```
-
-Replace every secret value through Secret Manager or the Google Cloud Console.
-Do not commit real secrets to `.env` or source control.
-
-Cloud Run provides HTTPS and a managed TLS certificate. After deployment, map the
-verified custom domain in Cloud Run Domain Mapping. Add the UI origin to
-`ALLOWED_ORIGINS` and set `API_BASE_URL` to the API Cloud Run URL. The deployment
-attaches the existing Cloud SQL instance and configures the API with the database
-name and user above; create the `POSTGRES_PASSWORD` secret in Secret Manager before
-deploying. Grant the API service account Cloud SQL Client access. Cloud Run startup
-fails clearly if SQLite is selected, because its local disk is temporary and is
-not shared across instances.
-
-For a manual Cloud Run deployment, set `CLOUD_SQL_CONNECTION_NAME`,
-`POSTGRES_DB`, and `POSTGRES_USER` on the API service, expose
-`POSTGRES_PASSWORD` from Secret Manager, attach the Cloud SQL instance, and grant
-the service account Cloud SQL Client access.
-
-Monitor deployment health with `/health` and `/ready`. Cloud Logging receives the
-structured JSON request logs. Configure Cloud Monitoring alerts for 5xx responses,
-latency, readiness failures, container restarts, and database unavailable events.
-
-## Stock notification providers
-
-Configure provider accounts once at deployment:
-
-- SMTP: set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, and `SMTP_FROM`.
-- Twilio SMS: set `SMS_PROVIDER=twilio`, `TWILIO_ACCOUNT_SID`,
-  `TWILIO_AUTH_TOKEN`, and `TWILIO_FROM_PHONE`.
-- Twilio WhatsApp: set `WHATSAPP_PROVIDER=twilio`, `TWILIO_ACCOUNT_SID`,
-  `TWILIO_AUTH_TOKEN`, and `TWILIO_WHATSAPP_FROM`.
-- Meta WhatsApp Cloud API: set `WHATSAPP_PROVIDER=meta`,
-  `WHATSAPP_ACCESS_TOKEN`, and `WHATSAPP_PHONE_NUMBER_ID`.
-
-Business owners enter their email, SMS number, WhatsApp number, enabled channels,
-and low-stock threshold in **Data & Notification Integrations**. Low-stock and
-out-of-stock alerts are sent automatically when inventory is uploaded or updated.
-
-## Test
-
-```powershell
-python -m pytest -q
-```
+1. **PostgreSQL**: Set `DATABASE_URL=postgresql+psycopg2://<user>:<password>@<host>:5432/<db>` in production environment variables. Never commit `.env` to GitHub.
+2. **Backend (FastAPI)**: Deploy `Dockerfile.api` to Render, Railway, Fly.io, AWS ECS, or Google Cloud Run. Configure `JWT_SECRET_KEY`, `DATABASE_URL`, and `ALLOWED_ORIGINS`.
+3. **Frontend (Streamlit)**: Deploy `Dockerfile.streamlit` to Streamlit Community Cloud, Render, Railway, or Cloud Run (WebSocket-capable host). Set `API_BASE_URL` to your deployed FastAPI URL.
+   > Note: Vercel serverless functions are not suited for hosting stateful WebSocket Streamlit apps directly; host FastAPI and Streamlit on container/WebSocket-capable platforms.

@@ -1,18 +1,43 @@
+[server]
+headless = true
+port = 8501
+
+[browser]
+gatherUsageStats = false
+
 [theme]
 base = "light"
-primaryColor = "#2563eb"
-backgroundColor = "#f8fafc"
-secondaryBackgroundColor = "#ffffff"
-textColor = "#172033"
-borderColor = "#dbe3ef"
-dataframeBorderColor = "#dbe3ef"
-dataframeHeaderBackgroundColor = "#eef4ff"
-baseRadius = "12px"
+primaryColor = "#1D4ED8"
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0F172A"
+borderColor = "#E2E8F0"
+dataframeBorderColor = "#E2E8F0"
+dataframeHeaderBackgroundColor = "#F1F5F9"
+baseRadius = "10px"
 buttonRadius = "8px"
 showWidgetBorder = true
 showSidebarBorder = true
-chartCategoricalColors = ["#2563eb", "#14b8a6", "#f59e0b", "#8b5cf6", "#ef4444", "#64748b"]
+chartCategoricalColors = ["#1D4ED8", "#0D9488", "#D97706", "#7C3AED", "#DC2626", "#0284C7", "#475569"]
+chartSequentialColors = ["#EFF6FF", "#DBEAFE", "#BFDBFE", "#93C5FD", "#60A5FA", "#3B82F6", "#2563EB", "#1D4ED8", "#1E40AF", "#1E3A8A"]
 
 [theme.sidebar]
-backgroundColor = "#eef4ff"
-secondaryBackgroundColor = "#ffffff"
+backgroundColor = "#F1F5F9"
+secondaryBackgroundColor = "#FFFFFF"
+borderColor = "#CBD5E1"
+
+[theme.dark]
+primaryColor = "#60A5FA"
+backgroundColor = "#0B1120"
+secondaryBackgroundColor = "#111827"
+textColor = "#F8FAFC"
+borderColor = "#1F2937"
+dataframeBorderColor = "#1F2937"
+dataframeHeaderBackgroundColor = "#1E293B"
+chartCategoricalColors = ["#60A5FA", "#2DD4BF", "#FBBF24", "#A78BFA", "#F87171", "#38BDF8", "#94A3B8"]
+chartSequentialColors = ["#0F172A", "#1E293B", "#1E3A8A", "#1D4ED8", "#2563EB", "#3B82F6", "#60A5FA", "#93C5FD", "#BFDBFE", "#DBEAFE"]
+
+[theme.dark.sidebar]
+backgroundColor = "#0F172A"
+secondaryBackgroundColor = "#111827"
+borderColor = "#1E293B"
