@@ -2,12 +2,47 @@
 
 from __future__ import annotations
 
+import os
 from typing import Any
 
 import requests
 import streamlit as st
 
 from app.config import API_BASE_URL
+
+
+def resolve_api_base_url() -> str:
+    """Resolve FastAPI base URL from env, Streamlit secrets, or current Vercel host."""
+    env_url = os.getenv("API_BASE_URL", "").strip()
+    if env_url:
+        if not env_url.startswith(("http://", "https://")):
+            env_url = f"https://{env_url}"
+        return env_url.rstrip("/")
+
+    try:
+        secret_url = str(st.secrets.get("API_BASE_URL", "")).strip()
+        if secret_url:
+            if not secret_url.startswith(("http://", "https://")):
+                secret_url = f"https://{secret_url}"
+            return secret_url.rstrip("/")
+    except Exception:
+        pass
+
+    # Auto-detect deployed host on Vercel (routes /api/* to the FastAPI service)
+    try:
+        headers = st.context.headers
+        host = (headers.get("x-forwarded-host") or headers.get("host") or "").strip()
+        proto = (headers.get("x-forwarded-proto") or "https").strip()
+        if host and not host.startswith(("localhost", "127.0.0.1")):
+            return f"{proto}://{host}/api"
+    except Exception:
+        pass
+
+    vercel_url = os.getenv("VERCEL_URL", "").strip()
+    if vercel_url:
+        return f"https://{vercel_url.lstrip('https://').lstrip('http://').rstrip('/')}/api"
+
+    return API_BASE_URL
 
 
 class ApiError(Exception):
@@ -49,11 +84,16 @@ def api_request(
     raw_response: bool = False,
 ) -> Any:
     """Execute a request against FastAPI and parse JSON or raw bytes."""
-    url = f"{API_BASE_URL}{path}"
+    base_url = resolve_api_base_url()
+    url = f"{base_url}{path}"
     headers: dict[str, str] = {}
     auth_token = token or st.session_state.get("access_token")
     if auth_token:
         headers["Authorization"] = f"Bearer {auth_token}"
+
+    bypass_secret = os.getenv("VERCEL_AUTOMATION_BYPASS_SECRET", "").strip()
+    if bypass_secret:
+        headers["x-vercel-protection-bypass"] = bypass_secret
 
     cleaned_params = (
         {k: v for k, v in params.items() if v is not None} if params else None
@@ -72,7 +112,7 @@ def api_request(
         )
     except requests.ConnectionError as exc:
         raise ApiError(
-            f"Cannot connect to backend API at {API_BASE_URL}. Ensure FastAPI is running.",
+            f"Cannot connect to backend API at {base_url}. Ensure FastAPI is running.",
             status_code=503,
         ) from exc
     except requests.Timeout as exc:

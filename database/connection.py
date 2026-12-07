@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import os
 
 from sqlalchemy import create_engine, event
@@ -9,12 +10,15 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 
 from config.settings import get_settings
 
+logger = logging.getLogger(__name__)
 settings = get_settings()
 DATABASE_URL = settings.DATABASE_URL
 
-if os.getenv("VERCEL") and DATABASE_URL.startswith("sqlite"):
-    raise RuntimeError(
-        "DATABASE_URL must point to a persistent PostgreSQL database when running on Vercel."
+if (os.getenv("VERCEL") or os.getenv("VERCEL_ENV")) and DATABASE_URL.startswith("sqlite"):
+    logger.warning(
+        "Running on Vercel without PostgreSQL DATABASE_URL; using ephemeral SQLite at %s. "
+        "Configure a managed PostgreSQL DATABASE_URL for persistent storage.",
+        DATABASE_URL,
     )
 
 connect_args = {}

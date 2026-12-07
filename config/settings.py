@@ -18,6 +18,9 @@ def _default_database_url() -> str:
     env_url = os.getenv("DATABASE_URL", "").strip()
     if env_url:
         return env_url
+    if os.getenv("VERCEL") or os.getenv("VERCEL_ENV"):
+        tmp_db = Path("/tmp/business_intelligence.db")
+        return f"sqlite:///{tmp_db.as_posix()}"
     db_path = ROOT_DIR / "database" / "business_intelligence.db"
     db_path.parent.mkdir(parents=True, exist_ok=True)
     return f"sqlite:///{db_path.as_posix()}"
