@@ -1,3 +1,7 @@
+import os
+import subprocess
+import sys
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
@@ -96,6 +100,27 @@ def test_vercel_api_prefix_health_route(api_client):
     response = api_client.get("/api/health")
     assert response.status_code == 200
     assert response.json()["status"] == "healthy"
+
+
+def test_cloud_run_rejects_ephemeral_sqlite_database():
+    environment = os.environ.copy()
+    environment.update(
+        {
+            "DATABASE_URL": "sqlite://",
+            "K_SERVICE": "test-service",
+        }
+    )
+
+    result = subprocess.run(
+        [sys.executable, "-c", "import backend.database"],
+        capture_output=True,
+        text=True,
+        env=environment,
+        check=False,
+    )
+
+    assert result.returncode != 0
+    assert "Cloud Run requires a persistent PostgreSQL" in result.stderr
 
 
 def test_sales_requires_authentication(api_client):

@@ -4,7 +4,16 @@ param(
 
     [string]$Region = "us-central1",
     [string]$ApiService = "business-intelligence-api",
-    [string]$UiService = "business-intelligence-ui"
+    [string]$UiService = "business-intelligence-ui",
+
+    [Parameter(Mandatory = $true)]
+    [string]$CloudSqlConnectionName,
+
+    [Parameter(Mandatory = $true)]
+    [string]$PostgresDb,
+
+    [Parameter(Mandatory = $true)]
+    [string]$PostgresUser
 )
 
 $ErrorActionPreference = "Stop"
@@ -21,19 +30,14 @@ if ($LASTEXITCODE -ne 0) {
 $requiredSecrets = @(
     "JWT_SECRET_KEY",
     "COOKIE_PASSWORD",
-    "POSTGRES_PASSWORD",
-    "SMTP_PASSWORD",
-    "SMS_API_KEY",
-    "WHATSAPP_API_TOKEN"
+    "POSTGRES_PASSWORD"
 )
 
 foreach ($secret in $requiredSecrets) {
     gcloud secrets describe $secret 2>$null
     if ($LASTEXITCODE -ne 0) {
-        Write-Host "Required secret is missing: $secret"
-        Write-Host "Create it in Google Secret Manager before deploying:"
-        Write-Host "  echo VALUE | gcloud secrets create $secret --data-file=-"
+        throw "Required secret '$secret' is missing. Create it in Secret Manager before deploying."
     }
 }
 
-gcloud builds submit --config=cloudbuild.yaml --substitutions="_REGION=$Region,_API_SERVICE=$ApiService,_UI_SERVICE=$UiService"
+gcloud builds submit --config=cloudbuild.yaml --substitutions="_REGION=$Region,_API_SERVICE=$ApiService,_UI_SERVICE=$UiService,_CLOUD_SQL_CONNECTION_NAME=$CloudSqlConnectionName,_POSTGRES_DB=$PostgresDb,_POSTGRES_USER=$PostgresUser"

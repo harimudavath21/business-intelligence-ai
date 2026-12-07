@@ -118,7 +118,12 @@ Requirements:
 Configure Cloud Run and container images:
 
 ```powershell
-.\scripts\setup_gcp.ps1 -ProjectId "YOUR_PROJECT_ID" -Region "us-central1"
+.\scripts\setup_gcp.ps1 `
+  -ProjectId "YOUR_PROJECT_ID" `
+  -Region "us-central1" `
+  -CloudSqlConnectionName "YOUR_PROJECT_ID:us-central1:YOUR_INSTANCE" `
+  -PostgresDb "business_intelligence" `
+  -PostgresUser "business_intelligence"
 ```
 
 Replace every secret value through Secret Manager or the Google Cloud Console.
@@ -126,11 +131,17 @@ Do not commit real secrets to `.env` or source control.
 
 Cloud Run provides HTTPS and a managed TLS certificate. After deployment, map the
 verified custom domain in Cloud Run Domain Mapping. Add the UI origin to
-`ALLOWED_ORIGINS` and set `API_BASE_URL` to the API Cloud Run URL.
+`ALLOWED_ORIGINS` and set `API_BASE_URL` to the API Cloud Run URL. The deployment
+attaches the existing Cloud SQL instance and configures the API with the database
+name and user above; create the `POSTGRES_PASSWORD` secret in Secret Manager before
+deploying. Grant the API service account Cloud SQL Client access. Cloud Run startup
+fails clearly if SQLite is selected, because its local disk is temporary and is
+not shared across instances.
 
-For Cloud SQL, set `CLOUD_SQL_CONNECTION_NAME`, `POSTGRES_DB`, `POSTGRES_USER`,
-and `POSTGRES_PASSWORD` for the API service. Attach the Cloud SQL instance to the
-API service and grant the service account Cloud SQL Client access.
+For a manual Cloud Run deployment, set `CLOUD_SQL_CONNECTION_NAME`,
+`POSTGRES_DB`, and `POSTGRES_USER` on the API service, expose
+`POSTGRES_PASSWORD` from Secret Manager, attach the Cloud SQL instance, and grant
+the service account Cloud SQL Client access.
 
 Monitor deployment health with `/health` and `/ready`. Cloud Logging receives the
 structured JSON request logs. Configure Cloud Monitoring alerts for 5xx responses,

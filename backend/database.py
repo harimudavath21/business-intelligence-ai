@@ -42,6 +42,14 @@ if not DATABASE_URL:
 
     DATABASE_URL = f"sqlite:///{database_file.as_posix()}"
 
+if os.getenv("K_SERVICE") and DATABASE_URL.startswith("sqlite"):
+    raise RuntimeError(
+        "Cloud Run requires a persistent PostgreSQL DATABASE_URL or "
+        "CLOUD_SQL_CONNECTION_NAME, POSTGRES_DB, POSTGRES_USER, and "
+        "POSTGRES_PASSWORD. SQLite storage is temporary and not shared "
+        "between Cloud Run instances."
+    )
+
 connect_args = {}
 
 if DATABASE_URL.startswith("sqlite"):

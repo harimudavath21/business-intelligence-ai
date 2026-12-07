@@ -2,6 +2,9 @@ substitutions:
   _REGION: us-central1
   _API_SERVICE: business-intelligence-api
   _UI_SERVICE: business-intelligence-ui
+  _CLOUD_SQL_CONNECTION_NAME: ""
+  _POSTGRES_DB: ""
+  _POSTGRES_USER: ""
 
 steps:
   - name: gcr.io/cloud-builders/docker
@@ -23,7 +26,9 @@ steps:
       - --platform=managed
       - --allow-unauthenticated
       - --port=8080
-      - --set-secrets=JWT_SECRET_KEY=JWT_SECRET_KEY:latest,COOKIE_PASSWORD=COOKIE_PASSWORD:latest
+      - --add-cloudsql-instances=${_CLOUD_SQL_CONNECTION_NAME}
+      - --set-env-vars=CLOUD_SQL_CONNECTION_NAME=${_CLOUD_SQL_CONNECTION_NAME},POSTGRES_DB=${_POSTGRES_DB},POSTGRES_USER=${_POSTGRES_USER}
+      - --set-secrets=JWT_SECRET_KEY=JWT_SECRET_KEY:latest,COOKIE_PASSWORD=COOKIE_PASSWORD:latest,POSTGRES_PASSWORD=POSTGRES_PASSWORD:latest
   - name: gcr.io/google.com/cloudsdktool/cloud-sdk
     entrypoint: bash
     args:
